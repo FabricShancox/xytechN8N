@@ -1,0 +1,1 @@
+{"root":["./src/index.ts","./src/credentials/xytechapi.credentials.ts","./src/nodes/xytech/xytech.node.ts","./src/nodes/xytech/descriptions.ts","./src/nodes/xytech/transport.ts"],"version":"5.9.3"}

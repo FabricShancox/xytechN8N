@@ -1,0 +1,26 @@
+{
+  "name": "n8n-nodes-xytech",
+  "version": "0.0.1",
+  "description": "Minimal n8n community node for Xytech",
+  "license": "MIT",
+  "keywords": ["n8n-community-node", "xytech"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+"scripts": {
+  "build": "rimraf dist && tsc -b && mkdir -p dist/nodes/Xytech && cp src/nodes/Xytech/*.svg dist/nodes/Xytech/ || true",
+  "dev": "n8n-node-dev build"
+},
+  "n8n": {
+    "nodes": ["dist/nodes/Xytech/Xytech.node.js"],
+    "credentials": ["dist/credentials/XytechApi.credentials.js"]
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "n8n-core": "^1.47.0",
+    "n8n-workflow": "^1.47.0",
+    "n8n-node-dev": "^1.4.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}
