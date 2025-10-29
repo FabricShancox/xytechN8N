@@ -57,7 +57,7 @@ function buildQueryFromBuilder(conds) {
     }
     // Guard: Xytech rejects empty filters
     if (Object.keys(q).length === 0) {
-        throw new Error('Add at least one valid condition to the Query (Builder).');
+        throw new Error('Add at least one valid condition to the Query.');
     }
     return JSON.stringify(q);
 }
