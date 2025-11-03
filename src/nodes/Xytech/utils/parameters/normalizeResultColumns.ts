@@ -1,11 +1,13 @@
+// src/nodes/Xytech/utils/parameters/normalizeResultColumns.ts
 import type { IExecuteFunctions, IDataObject } from 'n8n-workflow';
+import { toStringSafe } from './safe';
 
 // ---------- Helpers ----------
 
 // Lenient sanitizer: prefer schema, but never drop all user fields if schema is incomplete
 function sanitizeToSchema(list: string[], validFields: Set<string>): string[] {
   const trimmed = (Array.isArray(list) ? list : [])
-    .map((s) => String(s).trim())
+    .map((s) => toStringSafe(s))
     .filter(Boolean);
   if (!validFields || validFields.size === 0) return trimmed;
   const filtered = trimmed.filter((f) => validFields.has(f));
@@ -22,7 +24,7 @@ function normalizeCustomJsonLike(value: unknown): string | undefined {
   }
 
   // Otherwise treat as string
-  let s = String(value).trim();
+  let s = toStringSafe(value);
   if (!s) return undefined;
 
   // URL-encoded JSON? Try decode first
@@ -66,10 +68,14 @@ export function buildResultColumnsRecord(
   const subRoot = (this.getNodeParameter(`${paramPrefix}resultColumnsSubTables`, i, {}) as IDataObject) || {};
   const subTables = ((subRoot.table as IDataObject[]) || []);
   for (const t of subTables) {
-    const tableName = ((t.tableName as string) || '').trim();
+    const tableName = toStringSafe((t as any)?.tableName);
     if (!tableName) continue;
-    const cols = ((t.columns as IDataObject)?.column as IDataObject[]) || [];
-    const names = cols.map((c) => ((c.field as string) || '').trim()).filter(Boolean) as string[];
+
+    const cols = ((t as any)?.columns as IDataObject)?.column as IDataObject[] || [];
+    const names = cols
+      .map((c) => toStringSafe((c as any)?.field))
+      .filter(Boolean) as string[];
+
     if (names.length) { (rc as any)[tableName] = names; hasAny = true; }
   }
 
@@ -120,15 +126,15 @@ export function processResultColumns(
   if (!mode) { try { mode = this.getNodeParameter('resultColumnsMode', i, undefined) as string; } catch {} }
   mode = mode || 'builder';
 
-// Builder (prefix first, then top-level fallback just like your working code)
-let rc: string | undefined;
-if (operationType === 'getList') {
-  rc = buildResultColumnsList.call(this, i, resourceKey, validFields, prefix);
-  if (!rc) rc = buildResultColumnsList.call(this, i, resourceKey, validFields, ''); // <— fallback
-} else {
-  rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, prefix);
-  if (!rc) rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, ''); // <— fallback
-}
+  // Builder (prefix first, then top-level fallback just like your working code)
+  let rc: string | undefined;
+  if (operationType === 'getList') {
+    rc = buildResultColumnsList.call(this, i, resourceKey, validFields, prefix);
+    if (!rc) rc = buildResultColumnsList.call(this, i, resourceKey, validFields, ''); // fallback
+  } else {
+    rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, prefix);
+    if (!rc) rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, ''); // fallback
+  }
 
   // Custom capture (prefix + top-level)
   let rcCustomGroup: any;
@@ -136,20 +142,20 @@ if (operationType === 'getList') {
   let rcCustomTop: any;
   try { rcCustomTop = this.getNodeParameter('resultColumnsCustom', i, undefined); } catch {}
 
-// If builder yielded nothing but a custom value exists → use custom value (mode-agnostic for robustness)
-const hasCustom =
-  (rcCustomGroup !== undefined && rcCustomGroup !== null && rcCustomGroup !== '') ||
-  (rcCustomTop   !== undefined && rcCustomTop   !== null && rcCustomTop   !== '');
-if (!rc && hasCustom) {
-  const customCandidate = rcCustomGroup ?? rcCustomTop;
-  rc = normalizeCustomJsonLike(customCandidate);
-}
+  // If builder yielded nothing but a custom value exists → use custom value (mode-agnostic for robustness)
+  const hasCustom =
+    (rcCustomGroup !== undefined && rcCustomGroup !== null && rcCustomGroup !== '') ||
+    (rcCustomTop   !== undefined && rcCustomTop   !== null && rcCustomTop   !== '');
+  if (!rc && hasCustom) {
+    const customCandidate = rcCustomGroup ?? rcCustomTop;
+    rc = normalizeCustomJsonLike(customCandidate);
+  }
 
   // Param name (prefix → top-level; default depends on operation type)
   let rcParamName: string | undefined;
   try { rcParamName = this.getNodeParameter(`${prefix}resultColumnsParamName`, i, undefined) as string; } catch {}
   if (!rcParamName) { try { rcParamName = this.getNodeParameter('resultColumnsParamName', i, undefined) as string; } catch {} }
-  rcParamName = (rcParamName && String(rcParamName).trim()) || (operationType === 'getList' ? 'resultcolumns' : 'resultColumns');
+  rcParamName = toStringSafe(rcParamName) || (operationType === 'getList' ? 'resultcolumns' : 'resultColumns');
 
   const debugMeta: IDataObject = { rcMode: mode, rcCustomGroup, rcCustomTop };
 

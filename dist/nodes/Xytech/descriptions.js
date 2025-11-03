@@ -20,7 +20,28 @@ const getSchResource_description_1 = require("./operations/SchResource/getSchRes
 const getSchResourceList_description_1 = require("./operations/SchResource/getSchResourceList.description");
 const patchSchResource_description_1 = require("./operations/SchResource/patchSchResource.description");
 const deleteSchResource_description_1 = require("./operations/SchResource/deleteSchResource.description");
-// ------------------- MAIN EXPORT -------------------
+// --- SchGroup IMPORTS ---
+const createSchGroup_description_1 = require("./operations/SchGroup/createSchGroup.description");
+const getSchGroup_description_1 = require("./operations/SchGroup/getSchGroup.description");
+const getSchGroupList_description_1 = require("./operations/SchGroup/getSchGroupList.description");
+const patchSchGroup_description_1 = require("./operations/SchGroup/patchSchGroup.description");
+const deleteSchGroup_description_1 = require("./operations/SchGroup/deleteSchGroup.description");
+// --- JmWoTransaction IMPORTS ---
+const createJmWoTransaction_description_1 = require("./operations/JmWoTransaction/createJmWoTransaction.description");
+const getJmWoTransaction_description_1 = require("./operations/JmWoTransaction/getJmWoTransaction.description");
+const getJmWoTransactionList_description_1 = require("./operations/JmWoTransaction/getJmWoTransactionList.description");
+const patchJmWoTransaction_description_1 = require("./operations/JmWoTransaction/patchJmWoTransaction.description");
+const deleteJmWoTransaction_description_1 = require("./operations/JmWoTransaction/deleteJmWoTransaction.description");
+// --- SysContactFacade IMPORTS ---
+const createSysContactCompany_description_1 = require("./operations/SysContactFacade/createSysContactCompany.description");
+const createSysContactIndividual_description_1 = require("./operations/SysContactFacade/createSysContactIndividual.description");
+const getSysAddress_description_1 = require("./operations/SysContactFacade/getSysAddress.description");
+const getSysUser_description_1 = require("./operations/SysContactFacade/getSysUser.description");
+const getTcEmployee_description_1 = require("./operations/SysContactFacade/getTcEmployee.description");
+const getApVendor_description_1 = require("./operations/SysContactFacade/getApVendor.description");
+const getSysAddressList_description_1 = require("./operations/SysContactFacade/getSysAddressList.description");
+const patchSysUser_description_1 = require("./operations/SysContactFacade/patchSysUser.description");
+const patchSysAddress_description_1 = require("./operations/SysContactFacade/patchSysAddress.description");
 exports.properties = [
     // 1️⃣ Resource Selector
     {
@@ -30,75 +51,152 @@ exports.properties = [
         options: [
             { name: 'Jobs', value: 'jobs' },
             { name: 'Work Order', value: 'workOrder' },
-            { name: 'Scheduling Resource', value: 'schResource' }, // ✅ added this resource
+            { name: 'Scheduling Resource', value: 'schResource' },
+            { name: 'Scheduling Group', value: 'schGroup' },
+            { name: 'Work Order Transaction', value: 'jmWoTransaction' },
+            { name: 'Contact', value: 'sysContactFacade' },
         ],
         default: 'jobs',
     },
-    // 2️⃣ Operations for Jobs
+    // 2️⃣ Operations — Jobs (Create, Get, Update, List, Delete)
     {
         displayName: 'Operation',
         name: 'operation',
         type: 'options',
         options: [
-            { name: 'Get Job', value: 'getJob' },
-            { name: 'Get Job List', value: 'getJobList' },
-            { name: 'Create Job', value: 'createJob' },
-            { name: 'Patch Job', value: 'patchJob' },
-            { name: 'Delete Job', value: 'deleteJob' },
+            { name: 'Create', value: 'createJob' },
+            { name: 'Get', value: 'getJob' },
+            { name: 'Update', value: 'patchJob' },
+            { name: 'List', value: 'getJobList' },
+            { name: 'Delete', value: 'deleteJob' },
         ],
-        default: 'getJob',
+        default: 'createJob',
         displayOptions: { show: { resource: ['jobs'] } },
     },
-    // 3️⃣ Operations for Work Orders
+    // 3️⃣ Operations — Work Orders (Create, Get, Update, List, Delete, Restore)
     {
         displayName: 'Operation',
         name: 'operation',
         type: 'options',
         options: [
-            { name: 'Create Work Order', value: 'createWorkOrder' },
-            { name: 'Get Work Order', value: 'getWorkOrder' },
-            { name: 'Get Work Order List', value: 'getWorkOrderList' },
-            { name: 'Patch Work Order', value: 'patchWorkOrder' },
-            { name: 'Delete Work Order', value: 'deleteWorkOrder' },
-            { name: 'Restore Work Order', value: 'restoreWorkOrder' },
+            { name: 'Create', value: 'createWorkOrder' },
+            { name: 'Get', value: 'getWorkOrder' },
+            { name: 'Update', value: 'patchWorkOrder' },
+            { name: 'List', value: 'getWorkOrderList' },
+            { name: 'Delete', value: 'deleteWorkOrder' },
+            { name: 'Restore', value: 'restoreWorkOrder' },
         ],
         default: 'createWorkOrder',
         displayOptions: { show: { resource: ['workOrder'] } },
     },
-    // 4️⃣ Operations for Scheduling Resources
+    // 4️⃣ Operations — Scheduling Resources (Create, Get, Update, List, Delete)
     {
         displayName: 'Operation',
         name: 'operation',
         type: 'options',
         options: [
-            { name: 'Create Scheduling Resource', value: 'createSchResource' },
-            { name: 'Get Scheduling Resource', value: 'getSchResource' },
-            { name: 'Get Scheduling Resource List', value: 'getSchResourceList' },
-            { name: 'Patch Scheduling Resource', value: 'patchSchResource' },
-            { name: 'Delete Scheduling Resource', value: 'deleteSchResource' },
+            { name: 'Create', value: 'createSchResource' },
+            { name: 'Get', value: 'getSchResource' },
+            { name: 'Update', value: 'patchSchResource' },
+            { name: 'List', value: 'getSchResourceList' },
+            { name: 'Delete', value: 'deleteSchResource' },
         ],
         default: 'createSchResource',
         displayOptions: { show: { resource: ['schResource'] } },
     },
-    // 4. Spread in operation-specific parameters (Updated)
-    // Jobs Parameters
-    ...getJob_description_1.jobsGetJobDescription,
-    ...getJobList_description_1.jobsGetJobListDescription,
+    // 5️⃣ Operations — Scheduling Groups (Create, Get, Update, List, Delete)
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        options: [
+            { name: 'Create', value: 'createSchGroup' },
+            { name: 'Get', value: 'getSchGroup' },
+            { name: 'Update', value: 'patchSchGroup' },
+            { name: 'List', value: 'getSchGroupList' },
+            { name: 'Delete', value: 'deleteSchGroup' },
+        ],
+        default: 'createSchGroup',
+        displayOptions: { show: { resource: ['schGroup'] } },
+    },
+    // 5️⃣ Operations — Work Order Transactions (Create, Get, Update, List, Delete)
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        options: [
+            { name: 'Create', value: 'createJmWoTransaction' },
+            { name: 'Get', value: 'getJmWoTransaction' },
+            { name: 'Update', value: 'patchJmWoTransaction' },
+            { name: 'List', value: 'getJmWoTransactionList' },
+            { name: 'Delete', value: 'deleteJmWoTransaction' },
+        ],
+        default: 'createJmWoTransaction',
+        displayOptions: { show: { resource: ['jmWoTransaction'] } },
+    },
+    // Contact Facade 
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        options: [
+            { name: 'Create Company', value: 'createContactCompany' },
+            { name: 'Create Individual', value: 'createContactIndividual' },
+            { name: 'Contact List', value: 'getSysAddressList' },
+            { name: 'Get Contact', value: 'getSysAddress' },
+            { name: 'Get User', value: 'getSysUser' },
+            { name: 'Get Employee', value: 'getTcEmployee' },
+            { name: 'Get Vendor', value: 'getApVendor' },
+            { name: 'Update Contact', value: 'patchSysAddress' },
+            { name: 'Update User', value: 'patchSysUser' },
+            { name: 'Update Employee', value: 'patchTcEmployee' },
+            { name: 'Update Vendor', value: 'patchApVendor' },
+        ],
+        default: 'createContactIndividual',
+        displayOptions: { show: { resource: ['sysContactFacade'] } },
+    },
+    // ---- Spread operation-specific parameter blocks ----
+    // Jobs
     ...createJob_description_1.jobsCreateJobDescription,
+    ...getJob_description_1.jobsGetJobDescription,
     ...patchJob_description_1.jobsPatchJobDescription,
+    ...getJobList_description_1.jobsGetJobListDescription,
     ...deleteJob_description_1.jobsDeleteJobDescription,
-    // ...jobsPutJobDescription
-    // 🆕 Work Order Parameters
-    ...getWorkOrder_description_1.workOrderGetDescription,
-    ...getWorkOrderList_description_1.workOrderGetListDescription,
+    // Work Orders
     ...createWorkOrder_description_1.workOrderCreateDescription,
+    ...getWorkOrder_description_1.workOrderGetDescription,
     ...patchWorkOrder_description_1.workOrderPatchDescription,
+    ...getWorkOrderList_description_1.workOrderGetListDescription,
     ...deleteWorkOrder_description_1.workOrderDeleteDescription,
     ...restoreWorkOrder_description_1.workOrderRestoreDescription,
-    // 🆕 Work Order Parameters
-    ...getSchResource_description_1.schResourceGetDescription,
-    ...getSchResourceList_description_1.schResourceGetListDescription,
+    // Scheduling Resources
     ...createSchResource_description_1.schResourceCreateDescription,
+    ...getSchResource_description_1.schResourceGetDescription,
     ...patchSchResource_description_1.schResourcePatchDescription,
+    ...getSchResourceList_description_1.schResourceGetListDescription,
     ...deleteSchResource_description_1.schResourceDeleteDescription,
+    // Scheduling Groups
+    ...createSchGroup_description_1.schGroupCreateDescription,
+    ...getSchGroup_description_1.schGroupGetDescription,
+    ...patchSchGroup_description_1.schGroupPatchDescription,
+    ...getSchGroupList_description_1.schGroupGetListDescription,
+    ...deleteSchGroup_description_1.schGroupDeleteDescription,
+    // Work Order Transactions
+    ...createJmWoTransaction_description_1.jmWoTransactionCreateDescription,
+    ...getJmWoTransaction_description_1.jmWoTransactionGetDescription,
+    ...patchJmWoTransaction_description_1.jmWoTransactionPatchDescription,
+    ...getJmWoTransactionList_description_1.jmWoTransactionGetListDescription,
+    ...deleteJmWoTransaction_description_1.jmWoTransactionDeleteDescription,
+    // Contact Facade
+    ...createSysContactCompany_description_1.sysContactCreateCompanyDescription,
+    ...createSysContactIndividual_description_1.sysContactCreateIndividualDescription,
+    ...getSysAddress_description_1.sysAddressGetDescription,
+    ...getSysUser_description_1.sysUserGetDescription,
+    ...getTcEmployee_description_1.tcEmployeeGetDescription,
+    ...getApVendor_description_1.apVendorGetDescription,
+    ...getSysAddressList_description_1.sysAddressGetListDescription,
+    ...patchSysUser_description_1.sysUserPatchDescription,
+    ...patchSysAddress_description_1.sysAddressPatchDescription,
+    // ...tcEmployeePatchDescription,
+    // ...apVendorPatchDescription,
 ];

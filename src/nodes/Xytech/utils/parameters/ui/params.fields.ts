@@ -185,7 +185,7 @@ export function createFieldsToUpdateParameter(fieldOptions: FieldOptionsFn): INo
             type: 'options',
             options: fieldOptions(),
             default: '',
-            description: 'Select a JmJob field to update',
+            description: 'Select a field to update',
           },
           {
             displayName: 'Value',

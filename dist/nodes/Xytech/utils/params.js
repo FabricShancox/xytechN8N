@@ -6,6 +6,7 @@ exports.buildResultColumnsList = buildResultColumnsList;
 exports.buildHeaders = buildHeaders;
 exports.applyCustomParams = applyCustomParams;
 exports.applySort = applySort;
+const safe_1 = require("./parameters/safe");
 /** map boolean → include|ignore (default ignore) */
 function mapIncludeIgnore(v) {
     return v === true ? 'include' : 'ignore';
@@ -23,11 +24,13 @@ function buildResultColumnsRecord(gp) {
         }
         const subTables = gp.resultColumnsSubTables?.table || [];
         for (const t of subTables) {
-            const tableName = (t.tableName || '').trim();
+            const tableName = (0, safe_1.toStringSafe)(t?.tableName);
             if (!tableName)
                 continue;
-            const cols = t.columns?.column || [];
-            const names = cols.map(c => (c.field || '').trim()).filter(Boolean);
+            const cols = t?.columns?.column || [];
+            const names = cols
+                .map(c => (0, safe_1.toStringSafe)(c?.field))
+                .filter(Boolean);
             if (names.length) {
                 rc[tableName] = names;
                 hasAny = true;
@@ -38,12 +41,20 @@ function buildResultColumnsRecord(gp) {
     // custom mode: accept object or raw string json
     const custom = gp.resultColumnsCustom;
     if (typeof custom === 'string') {
-        const t = custom.trim();
-        if (t.startsWith('{') && t.endsWith('}'))
-            return t;
+        // Handle URL-encoded JSON braces gracefully
+        let t = custom;
+        if (/%7B|%7D|%5B|%5D/i.test(t)) {
+            try {
+                t = decodeURIComponent(t);
+            }
+            catch { /* ignore */ }
+        }
+        const s = t.trim();
+        if (s.startsWith('{') && s.endsWith('}'))
+            return s;
         return undefined;
     }
-    else if (custom && Object.keys(custom).length) {
+    if (custom && typeof custom === 'object' && Object.keys(custom).length) {
         return JSON.stringify(custom);
     }
     return undefined;
@@ -57,12 +68,19 @@ function buildResultColumnsList(gp) {
     }
     const custom = gp.resultColumnsCustom;
     if (typeof custom === 'string') {
-        const t = custom.trim();
-        if (t.startsWith('{') && t.endsWith('}'))
-            return t;
+        let t = custom;
+        if (/%7B|%7D|%5B|%5D/i.test(t)) {
+            try {
+                t = decodeURIComponent(t);
+            }
+            catch { /* ignore */ }
+        }
+        const s = t.trim();
+        if (s.startsWith('{') && s.endsWith('}'))
+            return s;
         return undefined;
     }
-    else if (custom && Object.keys(custom).length) {
+    if (custom && typeof custom === 'object' && Object.keys(custom).length) {
         return JSON.stringify(custom);
     }
     return undefined;
@@ -76,8 +94,8 @@ function buildHeaders(gp) {
     const customHeaders = gp.customHeaders?.header;
     if (Array.isArray(customHeaders)) {
         for (const h of customHeaders) {
-            const k = (h.key || '').trim();
-            const v = h.val ?? '';
+            const k = (0, safe_1.toStringSafe)(h?.key);
+            const v = (0, safe_1.toStringSafe)(h?.val);
             if (k)
                 headers[k] = v;
         }
@@ -89,8 +107,8 @@ function applyCustomParams(gp, qs) {
     const customParams = gp.customParams?.param;
     if (Array.isArray(customParams)) {
         for (const p of customParams) {
-            const k = (p.key || '').trim();
-            const v = p.val ?? '';
+            const k = (0, safe_1.toStringSafe)(p?.key);
+            const v = (0, safe_1.toStringSafe)(p?.val);
             if (k)
                 qs[k] = v;
         }
@@ -100,7 +118,9 @@ function applyCustomParams(gp, qs) {
 function applySort(gp, qs) {
     const sortPairs = gp.sort?.by;
     if (Array.isArray(sortPairs) && sortPairs.length) {
-        const exprs = sortPairs.map(s => s.expr?.trim()).filter(Boolean);
+        const exprs = sortPairs
+            .map(s => (0, safe_1.toStringSafe)(s?.expr))
+            .filter(Boolean);
         if (exprs.length)
             qs.sort = JSON.stringify(exprs);
     }

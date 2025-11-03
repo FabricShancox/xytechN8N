@@ -1,11 +1,13 @@
+// src/nodes/Xytech/Xytech.node.ts
 import type {
   IExecuteFunctions,
   INodeExecutionData,
   INodeType,
   INodeTypeDescription,
 } from 'n8n-workflow';
-import { properties } from './descriptions';
 import type { IDataObject } from 'n8n-workflow';
+
+import { properties } from './descriptions';
 
 // --- JmJob IMPORTS (Existing) ---
 import { execGetJob } from './operations/JmJob/getJob.execute';
@@ -15,22 +17,45 @@ import { execPatchJob } from './operations/JmJob/patchJob.execute';
 import { execDeleteJob } from './operations/JmJob/deleteJob.execute';
 import { execPutJob } from './operations/JmJob/putJob.execute';
 
-// 🆕 --- JmWorkOrder IMPORTS (New) ---
+// --- JmWorkOrder IMPORTS ---
 import { execCreateWorkOrder } from './operations/JmWorkOrder/createWorkOrder.execute';
 import { execGetWorkOrder } from './operations/JmWorkOrder/getWorkOrder.execute';
 import { execGetWorkOrderList } from './operations/JmWorkOrder/getWorkOrderList.execute';
 import { execPatchWorkOrder } from './operations/JmWorkOrder/patchWorkOrder.execute';
 import { execDeleteWorkOrder } from './operations/JmWorkOrder/deleteWorkOrder.execute';
 import { execRestoreWorkOrder } from './operations/JmWorkOrder/restoreWorkOrder.execute';
-// import { execPutWorkOrder } from './operations/JmWorkOrder/putWorkOrder.execute'; // Assuming PUT exists if PATCH does
 
-
-// 🆕 --- SchResource IMPORTS ---
+// --- SchResource IMPORTS ---
 import { execCreateSchResource } from './operations/SchResource/createSchResource.execute';
 import { execGetSchResource } from './operations/SchResource/getSchResource.execute';
 import { execGetSchResourceList } from './operations/SchResource/getSchResourceList.execute';
 import { execPatchSchResource } from './operations/SchResource/patchSchResource.execute';
 import { execDeleteSchResource } from './operations/SchResource/deleteSchResource.execute';
+
+// --- SchGroup IMPORTS ---
+import { execCreateSchGroup } from './operations/SchGroup/createSchGroup.execute';
+import { execGetSchGroup } from './operations/SchGroup/getSchGroup.execute';
+import { execGetSchGroupList } from './operations/SchGroup/getSchGroupList.execute';
+import { execPatchSchGroup } from './operations/SchGroup/patchSchGroup.execute';
+import { execDeleteSchGroup } from './operations/SchGroup/deleteSchGroup.execute';
+
+// --- JmWoTransaction IMPORTS ---
+import { execCreateJmWoTransaction } from './operations/JmWoTransaction/createJmWoTransaction.execute';
+import { execGetJmWoTransaction } from './operations/JmWoTransaction/getJmWoTransaction.execute';
+import { execGetJmWoTransactionList } from './operations/JmWoTransaction/getJmWoTransactionList.execute';
+import { execPatchJmWoTransaction } from './operations/JmWoTransaction/patchJmWoTransaction.execute';
+import { execDeleteJmWoTransaction } from './operations/JmWoTransaction/deleteJmWoTransaction.execute';
+
+// --- SysContactFacade IMPORTS ---
+import { execCreateSysContactCompany } from './operations/SysContactFacade/createSysContactCompany.execute';
+import { execCreateSysContactIndividual } from './operations/SysContactFacade/createSysContactIndividual.execute';
+import { execGetSysAddress } from './operations/SysContactFacade/getSysAddress.execute';
+import { execGetSysAddressList } from './operations/SysContactFacade/getSysAddressList.execute';
+import { execGetSysUser } from './operations/SysContactFacade/getSysUser.execute';
+import { execGetTcEmployee } from './operations/SysContactFacade/getTcEmployee.execute';
+import { execGetApVendor } from './operations/SysContactFacade/getApVendor.execute';
+import { execPatchSysUser } from './operations/SysContactFacade/patchSysUser.execute';
+import { execPatchSysAddress } from './operations/SysContactFacade/patchSysAddress.execute';
 
 
 type Handler = (
@@ -55,8 +80,8 @@ const handleDeleteWorkOrder = wrapPushIntoOut(execDeleteWorkOrder);
 const handleRestoreWorkOrder = wrapPushIntoOut(execRestoreWorkOrder);
 
 const handleDeleteSchResource = wrapPushIntoOut(execDeleteSchResource);
-
-// const handlePutWorkOrder = wrapPushIntoOut(execPutWorkOrder);
+const handleDeleteSchGroup = wrapPushIntoOut(execDeleteSchGroup);
+const handleDeleteJmWoTransaction = wrapPushIntoOut(execDeleteJmWoTransaction);
 
 export class Xytech implements INodeType {
   description: INodeTypeDescription = {
@@ -79,7 +104,7 @@ export class Xytech implements INodeType {
     const out: INodeExecutionData[] = [];
     const continueOnFail = this.continueOnFail();
 
-    // Central routing table for clarity & easier future expansion
+    // Central routing table
     const handlers: Record<string, Record<string, Handler>> = {
       jobs: {
         getJob: execGetJob,
@@ -89,7 +114,6 @@ export class Xytech implements INodeType {
         deleteJob: handleDeleteJob,
         putJob: handlePutJob,
       },
-      // 🆕 WORK ORDER HANDLERS (singular)
       workOrder: {
         createWorkOrder: execCreateWorkOrder,
         getWorkOrder: execGetWorkOrder,
@@ -97,16 +121,41 @@ export class Xytech implements INodeType {
         patchWorkOrder: execPatchWorkOrder,
         deleteWorkOrder: handleDeleteWorkOrder,
         restoreWorkOrder: handleRestoreWorkOrder,
-        // putWorkOrder: handlePutWorkOrder,
       },
-           // 🆕 WORK ORDER HANDLERS (singular)
       schResource: {
-       createSchResource: execCreateSchResource,
-       getSchResource: execGetSchResource,
-       getSchResourceList: execGetSchResourceList,
-       patchSchResource: execPatchSchResource,
-       deleteSchResource: handleDeleteSchResource,
-       // putSchResource: handlePutSchResource,
+        createSchResource: execCreateSchResource,
+        getSchResource: execGetSchResource,
+        getSchResourceList: execGetSchResourceList,
+        patchSchResource: execPatchSchResource,
+        deleteSchResource: handleDeleteSchResource,
+      },
+      schGroup: {
+        createSchGroup: execCreateSchGroup,
+        getSchGroup: execGetSchGroup,
+        getSchGroupList: execGetSchGroupList,
+        patchSchGroup: execPatchSchGroup,
+        deleteSchGroup: handleDeleteSchGroup,
+      },
+      jmWoTransaction: {
+        createJmWoTransaction: execCreateJmWoTransaction,
+        getJmWoTransaction: execGetJmWoTransaction,
+        getJmWoTransactionList: execGetJmWoTransactionList,
+        patchJmWoTransaction: execPatchJmWoTransaction,
+        deleteJmWoTransaction: handleDeleteJmWoTransaction,
+      },
+      // SysContactFacade handlers
+      sysContactFacade: {
+        createContactCompany: execCreateSysContactCompany,
+        createContactIndividual: execCreateSysContactIndividual,
+        getSysAddress: execGetSysAddress,
+        getSysAddressList: execGetSysAddressList,
+        getSysUser: execGetSysUser,
+        getTcEmployee: execGetTcEmployee,
+        getApVendor: execGetApVendor,
+        patchSysUser: execPatchSysUser,
+        patchSysAddress: execPatchSysAddress,
+
+
       },
     };
 
@@ -122,10 +171,7 @@ export class Xytech implements INodeType {
           throw new Error(`Not implemented: ${resource}/${operation}`);
         }
 
-        // Some of your exec* functions return INodeExecutionData[],
-        // others (delete/put) push into 'out' and return void.
         const result = await handler.call(this, i, out);
-
         if (Array.isArray(result)) {
           out.push(...result);
         }

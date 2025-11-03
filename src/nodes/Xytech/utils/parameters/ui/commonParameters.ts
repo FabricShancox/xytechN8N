@@ -298,7 +298,7 @@ export function createFieldsToUpdateParameter(fieldOptions: () => Array<{ name: 
             type: 'options',
             options: fieldOptions(), // Uses the function passed in
             default: '',
-            description: 'Select a JmJob field to update',
+            description: 'Select a field to update',
           },
           {
             displayName: 'Value',

@@ -3,11 +3,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildResultColumnsRecord = buildResultColumnsRecord;
 exports.buildResultColumnsList = buildResultColumnsList;
 exports.processResultColumns = processResultColumns;
+const safe_1 = require("./safe");
 // ---------- Helpers ----------
 // Lenient sanitizer: prefer schema, but never drop all user fields if schema is incomplete
 function sanitizeToSchema(list, validFields) {
     const trimmed = (Array.isArray(list) ? list : [])
-        .map((s) => String(s).trim())
+        .map((s) => (0, safe_1.toStringSafe)(s))
         .filter(Boolean);
     if (!validFields || validFields.size === 0)
         return trimmed;
@@ -28,7 +29,7 @@ function normalizeCustomJsonLike(value) {
         }
     }
     // Otherwise treat as string
-    let s = String(value).trim();
+    let s = (0, safe_1.toStringSafe)(value);
     if (!s)
         return undefined;
     // URL-encoded JSON? Try decode first
@@ -67,11 +68,13 @@ function buildResultColumnsRecord(i, resourceKey, validFields, paramPrefix) {
     const subRoot = this.getNodeParameter(`${paramPrefix}resultColumnsSubTables`, i, {}) || {};
     const subTables = (subRoot.table || []);
     for (const t of subTables) {
-        const tableName = (t.tableName || '').trim();
+        const tableName = (0, safe_1.toStringSafe)(t?.tableName);
         if (!tableName)
             continue;
-        const cols = t.columns?.column || [];
-        const names = cols.map((c) => (c.field || '').trim()).filter(Boolean);
+        const cols = t?.columns?.column || [];
+        const names = cols
+            .map((c) => (0, safe_1.toStringSafe)(c?.field))
+            .filter(Boolean);
         if (names.length) {
             rc[tableName] = names;
             hasAny = true;
@@ -114,12 +117,12 @@ function processResultColumns(i, paramGroupName, operationType, resourceKey, val
     if (operationType === 'getList') {
         rc = buildResultColumnsList.call(this, i, resourceKey, validFields, prefix);
         if (!rc)
-            rc = buildResultColumnsList.call(this, i, resourceKey, validFields, ''); // <— fallback
+            rc = buildResultColumnsList.call(this, i, resourceKey, validFields, ''); // fallback
     }
     else {
         rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, prefix);
         if (!rc)
-            rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, ''); // <— fallback
+            rc = buildResultColumnsRecord.call(this, i, resourceKey, validFields, ''); // fallback
     }
     // Custom capture (prefix + top-level)
     let rcCustomGroup;
@@ -151,7 +154,7 @@ function processResultColumns(i, paramGroupName, operationType, resourceKey, val
         }
         catch { }
     }
-    rcParamName = (rcParamName && String(rcParamName).trim()) || (operationType === 'getList' ? 'resultcolumns' : 'resultColumns');
+    rcParamName = (0, safe_1.toStringSafe)(rcParamName) || (operationType === 'getList' ? 'resultcolumns' : 'resultColumns');
     const debugMeta = { rcMode: mode, rcCustomGroup, rcCustomTop };
     return { rc, rcParamName, debugMeta };
 }

@@ -2,8 +2,28 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildQueryFromBuilder = buildQueryFromBuilder;
 exports.normalizeCustomQuery = normalizeCustomQuery;
+/** Extract “inner” value from UI wrappers like { value: ... } or { v: ... }  */
+function unwrap(v) {
+    if (v && typeof v === 'object') {
+        if ('value' in v && Object.keys(v).length === 1)
+            return v.value;
+        if ('v' in v && Object.keys(v).length === 1)
+            return v.v;
+    }
+    return v;
+}
+/** Safely convert any value to a trimmed string (used before further coercion). */
+function toStringSafe(raw) {
+    const v = unwrap(raw);
+    if (v === null || v === undefined)
+        return '';
+    if (v instanceof Date && !isNaN(v.valueOf()))
+        return v.toISOString();
+    return String(v).trim();
+}
+/** Coerce a string-like value into number|boolean|null|string (for JSON query payloads). */
 function coerceValue(raw) {
-    const s = raw.trim();
+    const s = toStringSafe(raw);
     // number (int/float)
     if (/^-?\d+(\.\d+)?$/.test(s))
         return Number(s);
@@ -15,47 +35,76 @@ function coerceValue(raw) {
     // null
     if (s.toLowerCase() === 'null')
         return null;
-    // leave as string by default
+    // keep as string
     return s;
+}
+/** Normalize list source from either array or { item: [{ v }, ...] } into array of primitives */
+function normalizeList(values) {
+    if (Array.isArray(values)) {
+        return values.map((x) => coerceValue(unwrap(x))).filter((x) => toStringSafe(x) !== '');
+    }
+    const items = (values?.item || []).map((x) => coerceValue(unwrap(x?.v)));
+    return items.filter((x) => toStringSafe(x) !== '');
 }
 function buildQueryFromBuilder(conds) {
     const q = {};
-    for (const c of conds) {
-        const f = (c.field || '').trim();
+    for (const c of conds || []) {
+        const f = toStringSafe(c.field);
         if (!f)
             continue;
+        // RANGE
         if (c.operator === '$range') {
-            const from = (c.from || '').trim();
-            const to = (c.to || '').trim();
-            if (!from || !to)
+            // Accept c.from/c.to or wrapped in c.value.{from,to}
+            const fromRaw = c.from ?? c?.value?.from;
+            const toRaw = c.to ?? c?.value?.to;
+            const fromStr = toStringSafe(fromRaw);
+            const toStr = toStringSafe(toRaw);
+            if (!fromStr && !toStr)
                 continue;
-            q[f] = { ...(q[f] || {}), $range: [from, to] };
+            // If both present, emit as array [from, to]; otherwise degrade to >= or <=
+            if (fromStr && toStr) {
+                q[f] = { ...(q[f] || {}), $range: [fromStr, toStr] };
+            }
+            else if (fromStr) {
+                q[f] = { ...(q[f] || {}), $gte: coerceValue(fromStr) };
+            }
+            else if (toStr) {
+                q[f] = { ...(q[f] || {}), $lte: coerceValue(toStr) };
+            }
             continue;
         }
+        // LIST OPERATORS
         if (c.operator === '$in' || c.operator === '$notin' || c.operator === '$likeand') {
-            const items = (c.values?.item || [])
-                .map(x => (x.v || '').trim())
-                .filter(Boolean);
-            if (!items.length)
+            const list = normalizeList(c.values);
+            if (!list.length)
                 continue;
-            q[f] = { ...(q[f] || {}), [c.operator]: items.map(coerceValue) };
+            q[f] = { ...(q[f] || {}), [c.operator]: list };
             continue;
         }
-        // single-value ops
-        const raw = c.value?.toString() ?? '';
-        const val = raw.trim();
-        if (!val)
+        // SINGLE-VALUE OPERATORS
+        const raw = c.value;
+        const valStr = toStringSafe(raw);
+        if (!valStr)
             continue;
-        const coerced = coerceValue(val);
-        if (c.operator === '$eq') {
-            // Equal -> bare value
-            q[f] = coerced;
-        }
-        else {
-            q[f] = { ...(q[f] || {}), [c.operator]: coerced };
+        const coerced = coerceValue(valStr);
+        switch (c.operator) {
+            case '$eq':
+                // Equal -> bare value (overwrites prior content)
+                q[f] = coerced;
+                break;
+            case '$ne':
+            case '$gt':
+            case '$gte':
+            case '$lt':
+            case '$lte':
+                q[f] = { ...(q[f] || {}), [c.operator]: coerced };
+                break;
+            default:
+                // Unknown op → treat like $eq
+                q[f] = coerced;
+                break;
         }
     }
-    // Guard: Xytech rejects empty filters
     if (Object.keys(q).length === 0) {
         throw new Error('Add at least one valid condition to the Query.');
     }

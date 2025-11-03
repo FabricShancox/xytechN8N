@@ -183,7 +183,7 @@ function createFieldsToUpdateParameter(fieldOptions) {
                         type: 'options',
                         options: fieldOptions(),
                         default: '',
-                        description: 'Select a JmJob field to update',
+                        description: 'Select a field to update',
                     },
                     {
                         displayName: 'Value',
