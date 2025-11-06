@@ -1,5 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.normalizeOptionalUpper = normalizeOptionalUpper;
+exports.normalizeRequiredUpper = normalizeRequiredUpper;
 exports.normalizeDurationString = normalizeDurationString;
 exports.coerceValue = coerceValue;
 exports.normalizeJsonParam = normalizeJsonParam;
@@ -10,6 +12,23 @@ exports.normalizeUrlEncodedJsonParam = normalizeUrlEncodedJsonParam;
  * @param raw The raw input value.
  * @returns A formatted duration string (e.g., "60M", "2H") or undefined if invalid/empty.
  */
+// utils/parameters/normalize.ts
+/** Returns a trimmed string or undefined if empty/nullish. Optionally uppercases. */
+function normalizeOptionalUpper(raw, uppercase = true) {
+    if (raw === null || raw === undefined)
+        return undefined;
+    const s = String(raw).trim();
+    if (s === '')
+        return undefined;
+    return uppercase ? s.toUpperCase() : s;
+}
+/** Returns a trimmed, non-empty string (throws if empty). Optionally uppercases. */
+function normalizeRequiredUpper(raw, fieldName = 'value', uppercase = true) {
+    const s = normalizeOptionalUpper(raw, /*uppercase*/ false);
+    if (!s)
+        throw new Error(`${fieldName} is required.`);
+    return uppercase ? s.toUpperCase() : s;
+}
 function normalizeDurationString(raw) {
     if (raw === null || raw === undefined)
         return undefined;

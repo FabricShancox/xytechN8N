@@ -35,10 +35,15 @@ exports.sysAddressFieldOptions = fieldOptionsFn();
 function getSysAddressFieldInfo(field) {
     return schemaProperties[field];
 }
-// Debug (optional)
-if (process.env.NODE_ENV === 'development') {
-    // eslint-disable-next-line no-console
-    console.log('[SysAddress.fields] Field count:', exports.sysAddressFields.length, 'First few:', exports.sysAddressFields.slice(0, 10));
-    // eslint-disable-next-line no-console
-    console.log('[SysAddress.fields] options count:', exports.sysAddressFieldOptions.length);
-}
+// // Debug (optional)
+// if (process.env.NODE_ENV === 'development') {
+//   // eslint-disable-next-line no-console
+//   console.log(
+//     '[SysAddress.fields] Field count:',
+//     sysAddressFields.length,
+//     'First few:',
+//     sysAddressFields.slice(0, 10),
+//   );
+//   // eslint-disable-next-line no-console
+//   console.log('[SysAddress.fields] options count:', sysAddressFieldOptions.length);
+// }

@@ -39,10 +39,15 @@ exports.apVendorFieldOptions = fieldOptionsFn();
 function getApVendorFieldInfo(field) {
     return schemaProperties[field];
 }
-// Debug (optional)
-if (process.env.NODE_ENV === 'development') {
-    // eslint-disable-next-line no-console
-    console.log('[ApVendor.fields] Field count:', exports.apVendorFields.length, 'First few:', exports.apVendorFields.slice(0, 10));
-    // eslint-disable-next-line no-console
-    console.log('[ApVendor.fields] options count:', exports.apVendorFieldOptions.length);
-}
+// // Debug (optional)
+// if (process.env.NODE_ENV === 'development') {
+//   // eslint-disable-next-line no-console
+//   console.log(
+//     '[ApVendor.fields] Field count:',
+//     apVendorFields.length,
+//     'First few:',
+//     apVendorFields.slice(0, 10),
+//   );
+//   // eslint-disable-next-line no-console
+//   console.log('[ApVendor.fields] options count:', apVendorFieldOptions.length);
+// }

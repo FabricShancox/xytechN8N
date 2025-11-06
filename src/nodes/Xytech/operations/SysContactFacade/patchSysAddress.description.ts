@@ -76,12 +76,6 @@ export const sysAddressPatchDescription: INodeProperties[] = [
     },
   },
 
-  // --- Save Argument (generic actions like Actualize, Post, etc) ---
-  {
-    ...saveArgumentParameter,
-    displayOptions: { show: { resource: ['sysContactFacade'], operation: ['patchSysAddress'] } },
-  },
-
   // --- Custom Headers (paired near Save Argument) ---
   {
     ...customHeadersParameter,

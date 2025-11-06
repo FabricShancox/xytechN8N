@@ -32,4 +32,4 @@ export function getJmJobFieldInfo(field: string): any | undefined {
 export const jmJobFieldOptions = fieldOptions;
 
 // Debugging output (optional; comment out if noisy)
-console.log('[JmJob.fields] Field count:', jmJobFields.length, 'First few:', jmJobFields.slice(0, 10));
+// console.log('[JmJob.fields] Field count:', jmJobFields.length, 'First few:', jmJobFields.slice(0, 10));

@@ -63,8 +63,8 @@ export const sysContactCreateCompanyDescription: INodeProperties[] = [
     name: 'list_id',
     type: 'string',
     default: '',
-    placeholder: 'Optional: leave blank to auto-assign',
-    description: 'If empty, the request sends list_id="-1".',
+    placeholder: 'Optional: Max 10 Chars, leave blank to auto-assign',
+    description: 'If empty, Xytech will auto assign the ID',
     displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactCompany'] } },
   },
 
@@ -74,7 +74,7 @@ export const sysContactCreateCompanyDescription: INodeProperties[] = [
     name: 'createCustomerProfile',
     type: 'boolean',
     default: false,
-    description: 'Sets include_customer="Y" and shows the Customer Profile section.',
+    description: '',
     displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactCompany'] } },
   },
 
@@ -85,7 +85,7 @@ export const sysContactCreateCompanyDescription: INodeProperties[] = [
     type: 'number',
     required: true,
     default: 1,
-    description: 'Payment terms number (e.g. 33).',
+    description: 'Payment terms ID',
     displayOptions: {
       show: {
         resource: ['sysContactFacade'],
@@ -94,125 +94,47 @@ export const sysContactCreateCompanyDescription: INodeProperties[] = [
       },
     },
   },
-  {
-    displayName: 'Additional Customer Fields',
-    name: 'customerAdditionalFields',
-    type: 'fixedCollection',
-    placeholder: 'Add Customer Field',
-    default: {},
-    typeOptions: { multipleValues: true },
-    options: [
-      {
-        name: 'field',
-        displayName: 'Add New Field…',
-        typeOptions: { multipleValues: true },
-        values: [
-          {
-            displayName: 'Name',
-            name: 'name',
-            type: 'string',
-            default: '',
-            placeholder: 'e.g. credit_limit',
-          },
-          {
-            displayName: 'Value',
-            name: 'value',
-            type: 'string',
-            default: '',
-            placeholder: 'e.g. 50000',
-          },
-        ],
-      },
-    ],
-    displayOptions: {
-      show: {
-        resource: ['sysContactFacade'],
-        operation: ['createContactCompany'],
-        createCustomerProfile: [true],
-      },
-    },
-  },
+// ── Vendor Toggle ───────────────────────────────────────────────────────────
+{
+  displayName: 'Create Vendor Profile',
+  name: 'createVendorProfile',
+  type: 'boolean',
+  default: false,
+  description: '',
+  displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactCompany'] } },
+},
 
-  // ── Vendor Toggle ───────────────────────────────────────────────────────────
-  {
-    displayName: 'Create Vendor Profile',
-    name: 'createVendorProfile',
-    type: 'boolean',
-    default: false,
-    description: 'Sets include_vendor="Y" and shows the Vendor Profile section.',
-    displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactCompany'] } },
-  },
-
-  // ── Vendor Profile (visible when toggle ON) ─────────────────────────────────
-  // Use a nested group-like naming so the execute can read vendorProfile.* cleanly
-  {
-    displayName: 'Vendor Payment Terms No',
-    name: 'vendorProfile.term_no',
-    type: 'number',
-    required: true,
-    default: 1,
-    description: 'Payment terms number for vendor (e.g. 30).',
-    displayOptions: {
-      show: {
-        resource: ['sysContactFacade'],
-        operation: ['createContactCompany'],
-        createVendorProfile: [true],
-      },
+// ── Vendor fields (flat, like Customer) ──────────────────────────────────────
+{
+  displayName: 'Vendor Term No',
+  name: 'vendor_term_no',
+  type: 'number',
+  required: true,
+  default: 1, // ✅ default shows and is used
+  description: 'Payment terms ID for vendor',
+  displayOptions: {
+    show: {
+      resource: ['sysContactFacade'],
+      operation: ['createContactCompany'],
+      createVendorProfile: [true],
     },
   },
-  {
-    displayName: 'AP Account No',
-    name: 'vendorProfile.ap_account_no',
-    type: 'number',
-    required: true,
-    default: 1,
-    description: 'Accounts Payable account number.',
-    displayOptions: {
-      show: {
-        resource: ['sysContactFacade'],
-        operation: ['createContactCompany'],
-        createVendorProfile: [true],
-      },
+},
+{
+  displayName: 'AP Account No',
+  name: 'ap_account_no',
+  type: 'number',
+  required: true,
+  default: 1, // ✅ default shows and is used
+  description: 'Accounts Payable account number.',
+  displayOptions: {
+    show: {
+      resource: ['sysContactFacade'],
+      operation: ['createContactCompany'],
+      createVendorProfile: [true],
     },
   },
-  {
-    displayName: 'Additional Vendor Fields',
-    name: 'vendorAdditionalFields',
-    type: 'fixedCollection',
-    placeholder: 'Add Vendor Field',
-    default: {},
-    typeOptions: { multipleValues: true },
-    options: [
-      {
-        name: 'field',
-        displayName: 'Add New Field…',
-        typeOptions: { multipleValues: true },
-        values: [
-          {
-            displayName: 'Name',
-            name: 'name',
-            type: 'string',
-            default: '',
-            placeholder: 'e.g. payment_method',
-          },
-          {
-            displayName: 'Value',
-            name: 'value',
-            type: 'string',
-            default: '',
-            placeholder: 'e.g. ACH',
-          },
-        ],
-      },
-    ],
-    displayOptions: {
-      show: {
-        resource: ['sysContactFacade'],
-        operation: ['createContactCompany'],
-        createVendorProfile: [true],
-      },
-    },
-  },
+},
 
   // ── Company-level Additional Fields (schema-driven like createJob) ──────────
   {

@@ -33,9 +33,9 @@ export function getSchGroupFieldInfo(field: string): any | undefined {
 export const schGroupFieldOptions = fieldOptions;
 
 // Debug (optional)
-console.log(
-  '[SchGroup.fields] Field count:',
-  schGroupFields.length,
-  'First few:',
-  schGroupFields.slice(0, 10),
-);
+// console.log(
+//   '[SchGroup.fields] Field count:',
+//   schGroupFields.length,
+//   'First few:',
+//   schGroupFields.slice(0, 10),
+// );

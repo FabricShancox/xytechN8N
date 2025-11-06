@@ -72,59 +72,6 @@ exports.sysContactCreateIndividualDescription = [
         description: 'Sets include_user="Y" and shows the User Profile section.',
         displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactIndividual'] } },
     },
-    // ── User Profile (visible when toggle ON) ───────────────────────────────
-    {
-        displayName: 'User ID',
-        name: 'user_id', // kept as root-level for compatibility with your current execute
-        type: 'string',
-        default: '',
-        description: 'User ID of the invdividual.',
-        displayOptions: {
-            show: {
-                resource: ['sysContactFacade'],
-                operation: ['createContactIndividual'],
-                createUserProfile: [true],
-            },
-        },
-    },
-    {
-        displayName: 'Additional User Fields',
-        name: 'userAdditionalFields',
-        type: 'fixedCollection',
-        placeholder: 'Add User Field',
-        default: {},
-        typeOptions: { multipleValues: true },
-        options: [
-            {
-                name: 'field',
-                displayName: 'Add New Field…',
-                typeOptions: { multipleValues: true },
-                values: [
-                    {
-                        displayName: 'Name',
-                        name: 'name',
-                        type: 'string',
-                        default: '',
-                        placeholder: '',
-                    },
-                    {
-                        displayName: 'Value',
-                        name: 'value',
-                        type: 'string',
-                        default: '',
-                        placeholder: '',
-                    },
-                ],
-            },
-        ],
-        displayOptions: {
-            show: {
-                resource: ['sysContactFacade'],
-                operation: ['createContactIndividual'],
-                createUserProfile: [true],
-            },
-        },
-    },
     // ── Employee Toggle ───────────────────────────────────────────────────────────
     {
         displayName: 'Create Employee Profile',
@@ -133,46 +80,6 @@ exports.sysContactCreateIndividualDescription = [
         default: false,
         description: 'Sets include_employee="Y" and shows the Employee Profile section.',
         displayOptions: { show: { resource: ['sysContactFacade'], operation: ['createContactIndividual'] } },
-    },
-    // ── Employee Profile (visible when toggle ON) ─────────────────────────────────
-    // Use a nested group-like naming so the execute can read employeeProfile.* cleanly
-    {
-        displayName: 'Additional Employee Fields',
-        name: 'employeeAdditionalFields',
-        type: 'fixedCollection',
-        placeholder: 'Add Employee Field',
-        default: {},
-        typeOptions: { multipleValues: true },
-        options: [
-            {
-                name: 'field',
-                displayName: 'Add New Field…',
-                typeOptions: { multipleValues: true },
-                values: [
-                    {
-                        displayName: 'Name',
-                        name: 'name',
-                        type: 'string',
-                        default: '',
-                        placeholder: 'e.g. payment_method',
-                    },
-                    {
-                        displayName: 'Value',
-                        name: 'value',
-                        type: 'string',
-                        default: '',
-                        placeholder: 'e.g. ACH',
-                    },
-                ],
-            },
-        ],
-        displayOptions: {
-            show: {
-                resource: ['sysContactFacade'],
-                operation: ['createContactIndividual'],
-                createEmployeeProfile: [true],
-            },
-        },
     },
     // ── Individual-level Additional Fields (schema-driven like createJob) ──────────
     {

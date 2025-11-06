@@ -46,16 +46,16 @@ export async function execCreateSysContactCompany(
   let companyExtras: IDataObject = {};
   try {
     companyExtras = extractFieldsToMap.call(this, i, 'additionalFields', 'field');
-  } catch {}
+  } catch { }
   try {
     const manualExtras = mergeFixedCollectionToMap(
       (this.getNodeParameter('additionalFields', i, {}) as IDataObject) || {},
       'field',
     );
     companyExtras = { ...companyExtras, ...manualExtras };
-  } catch {}
+  } catch { }
 
-  const effectiveListId = listIdParam || '-1';
+  const effectiveListId = (listIdParam ? listIdParam.toUpperCase() : '-1');
 
   const record: IDataObject = {
     // object wrapper for list_id per your latest samples
@@ -72,14 +72,14 @@ export async function execCreateSysContactCompany(
     // extras
     ...companyExtras,
   };
-  
+
   // ---- ar_customer (Customer Profile) ----
   if (createCustomer) {
     // Prefer nested path (customerProfile.term_no); fallback to root-level term_no if present
     let termNoRaw: unknown;
-    try { termNoRaw = this.getNodeParameter('customerProfile.term_no', i); } catch {}
+    try { termNoRaw = this.getNodeParameter('customerProfile.term_no', i); } catch { }
     if (termNoRaw === undefined) {
-      try { termNoRaw = this.getNodeParameter('term_no', i); } catch {}
+      try { termNoRaw = this.getNodeParameter('term_no', i); } catch { }
     }
 
     // Extras from new group and legacy control
@@ -92,18 +92,18 @@ export async function execCreateSysContactCompany(
     let arCustExtrasOld: IDataObject = {};
     try {
       arCustExtrasOld = extractFieldsToMap.call(this, i, 'customerAdditionalFields', 'field');
-    } catch {}
+    } catch { }
     try {
       const manualOld = mergeFixedCollectionToMap(
         (this.getNodeParameter('customerAdditionalFields', i, {}) as IDataObject) || {},
         'field',
       );
       arCustExtrasOld = { ...arCustExtrasOld, ...manualOld };
-    } catch {}
+    } catch { }
 
     const arCustomerMerged: IDataObject = { ...arCustExtrasNew, ...arCustExtrasOld };
 
-    const effectiveCustId = effectiveListId || '-1';
+    const effectiveCustId = (effectiveListId || '-1').toUpperCase();
     const arCustomerEntry: IDataObject = {
       cust_id: { cust_id: effectiveCustId },
       ...(termNoRaw !== undefined ? { term_no: coerceNumberIfNumeric(termNoRaw) } : {}),
@@ -118,41 +118,52 @@ export async function execCreateSysContactCompany(
     (record as any).ar_customer = [arCustomerEntry];
   }
 
-  // ---- ap_vendor (Vendor Profile) ----
-  if (createVendor) {
-    // Required vendor fields from nested vendorProfile.*
-    let vendorTermNoRaw: unknown;
-    let apAccountNoRaw: unknown;
-    try { vendorTermNoRaw = this.getNodeParameter('vendorProfile.term_no', i); } catch {}
-    try { apAccountNoRaw = this.getNodeParameter('vendorProfile.ap_account_no', i); } catch {}
+ // ---- ap_vendor (Vendor Profile) ----
+if (createVendor) {
+  // Prefer flat root-level fields (like customer), but accept legacy vendorProfile.* as fallback.
+  // Default to 1 if omitted.
+  let vendorTermNoRaw: unknown;
+  let apAccountNoRaw: unknown;
 
-    if (vendorTermNoRaw === undefined || apAccountNoRaw === undefined) {
-      throw new Error('Vendor profile enabled, but required fields "vendorProfile.term_no" and "vendorProfile.ap_account_no" were not provided.');
-    }
+  try { vendorTermNoRaw = this.getNodeParameter('vendor_term_no', i, 1); } catch {}
+  try { apAccountNoRaw  = this.getNodeParameter('ap_account_no', i, 1); } catch {}
 
-    // Merge vendorAdditionalFields
-    let vendorExtras: IDataObject = {};
-    try {
-      vendorExtras = extractFieldsToMap.call(this, i, 'vendorAdditionalFields', 'field');
-    } catch {}
-    try {
-      const manualVendor = mergeFixedCollectionToMap(
-        (this.getNodeParameter('vendorAdditionalFields', i, {}) as IDataObject) || {},
-        'field',
-      );
-      vendorExtras = { ...vendorExtras, ...manualVendor };
-    } catch {}
-
-    // vend_id is a plain string "-1" per your sample; term_no & ap_account_no are object-wrapped
-    const apVendorEntry: IDataObject = {
-      vend_id: '-1',
-      term_no: { term_no: coerceNumberIfNumeric(vendorTermNoRaw) },
-      ap_account_no: { ap_account_no: coerceNumberIfNumeric(apAccountNoRaw) },
-      ...vendorExtras,
-    };
-
-    (record as any).ap_vendor = [apVendorEntry];
+  // Legacy fallback (if you still have old UIs calling vendorProfile.*)
+  if (vendorTermNoRaw === undefined || vendorTermNoRaw === null) {
+    try { vendorTermNoRaw = this.getNodeParameter('vendorProfile.term_no', i, 1); } catch {}
   }
+  if (apAccountNoRaw === undefined || apAccountNoRaw === null) {
+    try { apAccountNoRaw = this.getNodeParameter('vendorProfile.ap_account_no', i, 1); } catch {}
+  }
+
+  const coerceNum = (v: any) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 1;
+  };
+
+  // (Optional) Additional vendor extras, if you still expose them
+  let vendorExtras: IDataObject = {};
+  try {
+    vendorExtras = extractFieldsToMap.call(this, i, 'vendorAdditionalFields', 'field');
+  } catch {}
+  try {
+    const manualVendor = mergeFixedCollectionToMap(
+      (this.getNodeParameter('vendorAdditionalFields', i, {}) as IDataObject) || {},
+      'field',
+    );
+    vendorExtras = { ...vendorExtras, ...manualVendor };
+  } catch {}
+
+  // vend_id uses the uppercased list_id (you already uppercased effectiveListId earlier)
+  const apVendorEntry: IDataObject = {
+    vend_id: effectiveListId,
+    term_no: { term_no: coerceNum(vendorTermNoRaw) },
+    ap_account_no: { ap_account_no: coerceNum(apAccountNoRaw) },
+    ...vendorExtras,
+  };
+
+  (record as any).ap_vendor = [apVendorEntry];
+}
 
   const body: IDataObject = { sys_phone_list: [record] };
   const endpoint = '/SysContactFacade';

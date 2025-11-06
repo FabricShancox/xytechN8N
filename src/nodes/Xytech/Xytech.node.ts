@@ -46,6 +46,13 @@ import { execGetJmWoTransactionList } from './operations/JmWoTransaction/getJmWo
 import { execPatchJmWoTransaction } from './operations/JmWoTransaction/patchJmWoTransaction.execute';
 import { execDeleteJmWoTransaction } from './operations/JmWoTransaction/deleteJmWoTransaction.execute';
 
+// --- SchRosterTimeOff IMPORTS ---
+import { execCreateSchRosterTimeOff } from './operations/SchRosterTimeOff/createSchRoster.execute';
+// import { execGetSchRosterTimeOff } from './operations/SchRosterTimeOff/getSchRoster.execute';
+// import { execGetSchRosterTimeOffList } from './operations/SchRosterTimeOff/getSchRosterList.execute';
+import { execPatchSchRosterTimeOff } from './operations/SchRosterTimeOff/patchSchRoster.execute';
+import { execDeleteSchRosterTimeOff } from './operations/SchRosterTimeOff/deleteSchRoster.execute';
+
 // --- SysContactFacade IMPORTS ---
 import { execCreateSysContactCompany } from './operations/SysContactFacade/createSysContactCompany.execute';
 import { execCreateSysContactIndividual } from './operations/SysContactFacade/createSysContactIndividual.execute';
@@ -56,7 +63,8 @@ import { execGetTcEmployee } from './operations/SysContactFacade/getTcEmployee.e
 import { execGetApVendor } from './operations/SysContactFacade/getApVendor.execute';
 import { execPatchSysUser } from './operations/SysContactFacade/patchSysUser.execute';
 import { execPatchSysAddress } from './operations/SysContactFacade/patchSysAddress.execute';
-
+import { execPatchApVendor } from './operations/SysContactFacade/patchApVendor.execute';
+import { execPatchTcEmployee } from './operations/SysContactFacade/patchTcEmployee.execute';
 
 type Handler = (
   this: IExecuteFunctions,
@@ -72,7 +80,15 @@ const wrapPushIntoOut = (
     await fn.call(this, i, (out as unknown as Array<{ json: IDataObject }>));
   };
 };
-
+// Adapters for exec functions that return an array of items
+const wrapArrayReturning = (
+  fn: (this: IExecuteFunctions, i: number) => Promise<INodeExecutionData[]>,
+): Handler => {
+  return async function (this: IExecuteFunctions, i: number, out?: INodeExecutionData[]) {
+    const res = await fn.call(this, i);
+    if (Array.isArray(res) && out) out.push(...res);
+  };
+};
 const handleDeleteJob = wrapPushIntoOut(execDeleteJob);
 const handlePutJob = wrapPushIntoOut(execPutJob);
 
@@ -82,6 +98,7 @@ const handleRestoreWorkOrder = wrapPushIntoOut(execRestoreWorkOrder);
 const handleDeleteSchResource = wrapPushIntoOut(execDeleteSchResource);
 const handleDeleteSchGroup = wrapPushIntoOut(execDeleteSchGroup);
 const handleDeleteJmWoTransaction = wrapPushIntoOut(execDeleteJmWoTransaction);
+const handleDeleteSchRosterTimeOff = wrapArrayReturning(execDeleteSchRosterTimeOff);
 
 export class Xytech implements INodeType {
   description: INodeTypeDescription = {
@@ -143,6 +160,13 @@ export class Xytech implements INodeType {
         patchJmWoTransaction: execPatchJmWoTransaction,
         deleteJmWoTransaction: handleDeleteJmWoTransaction,
       },
+      schRosterTimeOff: {
+        createSchRosterTimeOff: execCreateSchRosterTimeOff,
+        // getSchRosterTimeOff: execGetSchRosterTimeOff,
+        // getSchRosterTimeOffList: execGetSchRosterTimeOffList,
+        patchSchRosterTimeOff: execPatchSchRosterTimeOff,
+        deleteSchRosterTimeOff: handleDeleteSchRosterTimeOff,
+      },
       // SysContactFacade handlers
       sysContactFacade: {
         createContactCompany: execCreateSysContactCompany,
@@ -154,7 +178,8 @@ export class Xytech implements INodeType {
         getApVendor: execGetApVendor,
         patchSysUser: execPatchSysUser,
         patchSysAddress: execPatchSysAddress,
-
+        patchTcEmployee: execPatchTcEmployee,
+        patchApVendor: execPatchApVendor,
 
       },
     };

@@ -42,12 +42,12 @@ export function getSysContactFieldInfo(field: string): any | undefined {
 export const sysContactFieldOptions = fieldOptions;
 
 // Debug (optional)
-if (process.env.NODE_ENV === 'development') {
-  // eslint-disable-next-line no-console
-  console.log(
-    '[SysContactFacade.fields] Field count:',
-    sysContactFields.length,
-    'First few:',
-    sysContactFields.slice(0, 10),
-  );
-}
+// if (process.env.NODE_ENV === 'development') {
+//   // eslint-disable-next-line no-console
+//   console.log(
+//     '[SysContactFacade.fields] Field count:',
+//     sysContactFields.length,
+//     'First few:',
+//     sysContactFields.slice(0, 10),
+//   );
+// }

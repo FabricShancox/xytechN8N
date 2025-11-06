@@ -7,12 +7,10 @@ const fieldExtraction_1 = require("../../utils/parameters/fieldExtraction");
 const parameters_1 = require("../../utils/parameters");
 const debugUrlBuilder_1 = require("../../utils/transport/debugUrlBuilder");
 const saveArgument_1 = require("../../utils/headers/saveArgument");
+const normalize_1 = require("../../utils/parameters/normalize");
 async function execPatchSysUser(i) {
-    // 1) Required identifier
-    const listId = this.getNodeParameter('list_id', i);
-    if (!listId || !listId.trim()) {
-        throw new Error('List ID (list_id) is required.');
-    }
+    // 1) Required identifier (ALWAYS UPPERCASE)
+    const UserId = (0, normalize_1.normalizeRequiredUpper)(this.getNodeParameter('list_id', i), 'list_id');
     // 2) Optional UI toggles/params
     const useCustom = this.getNodeParameter('addCustomFields', i, false);
     // 3) Headers + SaveArgument
@@ -41,13 +39,13 @@ async function execPatchSysUser(i) {
     const customUpdates = useCustom ? fieldExtraction_1.extractFieldsToMap.call(this, i, 'customFields', 'name') : {};
     // 6) Build body (sys_user array). Including the key can help some installs.
     const record = {
-        list_id: listId,
+        list_id: UserId, // uppercase id
         ...schemaUpdates,
         ...customUpdates,
     };
     const body = { sys_user: [record] };
     // 7) Endpoint (record endpoint with natural key)
-    const endpoint = `/SysUser/list_id=${encodeURIComponent(listId)}`;
+    const endpoint = `/SysUser/list_id=${encodeURIComponent(UserId)}`;
     // 8) Build readable debug URL
     const fullUrl = await debugUrlBuilder_1.getFullDebugUrl.call(this, endpoint, qs);
     // 9) Execute (request full HTTP response for richer debug/status)
@@ -59,17 +57,17 @@ async function execPatchSysUser(i) {
             {
                 json: {
                     ok: statusCode ? statusCode >= 200 && statusCode < 300 : true,
-                    list_id: listId,
+                    list_id: UserId,
                     endpoint,
                     statusCode,
                     // DEBUG (comment out later if desired)
-                    //   _debug_requestUrl: fullUrl,
-                    //   _debug_headers: headers,
-                    //   _debug_qs: qs,
-                    //   _debug_body: body,
-                    //   _debug_saveArgument: saveArgHeader ?? null,
-                    //   _debug_rawResponseHeaders: (res as any)?.headers ?? {},
-                    //   _debug_rawResponseBody: responseBody,
+                    // _debug_requestUrl: fullUrl,
+                    // _debug_headers: headers,
+                    // _debug_qs: qs,
+                    // _debug_body: body,
+                    // _debug_saveArgument: saveArgHeader ?? null,
+                    // _debug_rawResponseHeaders: (res as any)?.headers ?? {},
+                    // _debug_rawResponseBody: responseBody,
                 },
             },
         ];
@@ -85,17 +83,17 @@ async function execPatchSysUser(i) {
                 json: {
                     ok: false,
                     error: String(e.message || 'Request failed'),
-                    list_id: listId,
+                    list_id: UserId,
                     endpoint,
                     statusCode,
                     // DEBUG
-                    _debug_requestUrl: fullUrl,
-                    _debug_headers: headers,
-                    _debug_qs: qs,
-                    _debug_body: body,
-                    _debug_saveArgument: saveArgHeader ?? null,
-                    _debug_rawResponseHeaders: respHeaders,
-                    _debug_rawResponseBody: respBody,
+                    // _debug_requestUrl: fullUrl,
+                    // _debug_headers: headers,
+                    // _debug_qs: qs,
+                    // _debug_body: body,
+                    // _debug_saveArgument: saveArgHeader ?? null,
+                    // _debug_rawResponseHeaders: respHeaders,
+                    // _debug_rawResponseBody: respBody,
                 },
             },
         ];

@@ -3,22 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.execCreateSysContactIndividual = execCreateSysContactIndividual;
 const transport_1 = require("../../transport");
 const headers_1 = require("../../utils/headers");
-const fieldExtraction_1 = require("../../utils/parameters/fieldExtraction");
 const safe_1 = require("../../utils/parameters/safe");
 const debugUrlBuilder_1 = require("../../utils/transport/debugUrlBuilder");
-function mergeFixedCollectionToMap(coll, entryGroupKey) {
-    const out = {};
-    if (!coll || typeof coll !== 'object')
-        return out;
-    const entries = (coll[entryGroupKey] ?? []);
-    for (const e of entries) {
-        const key = (0, safe_1.toStringSafe)(e.name ?? e.field);
-        if (!key)
-            continue;
-        out[key] = e.value;
-    }
-    return out;
-}
 async function execCreateSysContactIndividual(i) {
     // Core fields
     const firstName = (0, safe_1.toStringSafe)(this.getNodeParameter('first_name', i, ''));
@@ -38,20 +24,9 @@ async function execCreateSysContactIndividual(i) {
         headers['Content-Type'] = 'application/json';
     if (!headers['Accept'])
         headers['Accept'] = 'application/json';
-    // Contact-level extras (schema-driven & manual)
-    let contactExtras = {};
-    try {
-        contactExtras = fieldExtraction_1.extractFieldsToMap.call(this, i, 'additionalFields', 'field');
-    }
-    catch { }
-    try {
-        const manual = mergeFixedCollectionToMap(this.getNodeParameter('additionalFields', i, {}) || {}, 'field');
-        contactExtras = { ...contactExtras, ...manual };
-    }
-    catch { }
     // Effective IDs
-    const effectiveListId = listIdParam || '-1';
-    // Base record
+    const effectiveListId = (listIdParam ? listIdParam.toUpperCase() : '-1');
+    // Base record (no additional-fields merging)
     const record = {
         list_id: { list_id: effectiveListId },
         list_type: 'I',
@@ -63,50 +38,24 @@ async function execCreateSysContactIndividual(i) {
         include_customer: 'N',
         include_vendor: 'N',
         include_user: createUser ? 'Y' : 'N',
-        ...contactExtras,
     };
-    // ---- sys_user (include user_id and sys_user_default when user toggle is ON) ----
+    // ---- sys_user (always user_id = list_id; include sys_user_default with matching list_id) ----
     if (createUser) {
-        const userIdRaw = (0, safe_1.toStringSafe)(this.getNodeParameter('user_id', i, ''));
-        const resolvedUserId = userIdRaw || effectiveListId;
-        // additional user fields (optional)
-        let userExtras = {};
-        try {
-            userExtras = fieldExtraction_1.extractFieldsToMap.call(this, i, 'userAdditionalFields', 'field');
-        }
-        catch { }
-        try {
-            const manualUser = mergeFixedCollectionToMap(this.getNodeParameter('userAdditionalFields', i, {}) || {}, 'field');
-            userExtras = { ...userExtras, ...manualUser };
-        }
-        catch { }
         record.sys_user = [
             {
-                user_id: { user_id: resolvedUserId },
+                user_id: { user_id: effectiveListId },
                 sys_user_default: [
                     {
-                        list_id: { list_id: effectiveListId }, // ✅ matches the selected/derived list_id
+                        list_id: { list_id: effectiveListId },
                         division_no: { division_no: null }
                     },
                 ],
-                ...userExtras,
             },
         ];
     }
-    // ---- employee (employee fields go at the root level when toggle is ON) ----
-    if (createEmployee) {
-        let empExtras = {};
-        try {
-            empExtras = fieldExtraction_1.extractFieldsToMap.call(this, i, 'employeeAdditionalFields', 'field');
-        }
-        catch { }
-        try {
-            const manualEmp = mergeFixedCollectionToMap(this.getNodeParameter('employeeAdditionalFields', i, {}) || {}, 'field');
-            empExtras = { ...empExtras, ...manualEmp };
-        }
-        catch { }
-        Object.assign(record, empExtras);
-    }
+    // ---- Employee ----
+    // With the Employee “additional fields” UI removed, we do NOT add any employee fields.
+    // The toggle only sets include_employee="Y" above; nothing else is sent.
     const body = { sys_phone_list: [record] };
     const endpoint = '/SysContactFacade';
     const requestUrl = await debugUrlBuilder_1.getFullDebugUrl.call(this, endpoint, {});

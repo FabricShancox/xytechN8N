@@ -26,4 +26,9 @@ function getSchGroupFieldInfo(field) {
 }
 exports.schGroupFieldOptions = fieldOptions;
 // Debug (optional)
-console.log('[SchGroup.fields] Field count:', exports.schGroupFields.length, 'First few:', exports.schGroupFields.slice(0, 10));
+// console.log(
+//   '[SchGroup.fields] Field count:',
+//   schGroupFields.length,
+//   'First few:',
+//   schGroupFields.slice(0, 10),
+// );

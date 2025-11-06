@@ -26,4 +26,4 @@ function getJmJobFieldInfo(field) {
 }
 exports.jmJobFieldOptions = fieldOptions;
 // Debugging output (optional; comment out if noisy)
-console.log('[JmJob.fields] Field count:', exports.jmJobFields.length, 'First few:', exports.jmJobFields.slice(0, 10));
+// console.log('[JmJob.fields] Field count:', jmJobFields.length, 'First few:', jmJobFields.slice(0, 10));

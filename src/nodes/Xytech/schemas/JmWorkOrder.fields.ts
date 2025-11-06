@@ -32,4 +32,4 @@ export function getJmWorkOrderFieldInfo(field: string): any | undefined {
 export const jmWorkOrderFieldOptions = fieldOptions;
 
 // Debugging output (optional; comment out if noisy)
-console.log('[JmWorkOrder.fields] Field count:', jmWorkOrderFields.length, 'First few:', jmWorkOrderFields.slice(0, 10));
+// console.log('[JmWorkOrder.fields] Field count:', jmWorkOrderFields.length, 'First few:', jmWorkOrderFields.slice(0, 10));

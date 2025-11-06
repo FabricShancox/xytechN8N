@@ -26,4 +26,9 @@ function getSchResourceFieldInfo(field) {
 }
 exports.schResourceFieldOptions = fieldOptions;
 // Debug (optional)
-console.log('[SchResource.fields] Field count:', exports.schResourceFields.length, 'First few:', exports.schResourceFields.slice(0, 10));
+// console.log(
+//   '[SchResource.fields] Field count:',
+//   schResourceFields.length,
+//   'First few:',
+//   schResourceFields.slice(0, 10),
+// );

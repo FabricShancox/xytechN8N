@@ -45,4 +45,9 @@ function getJmWoTransactionFieldInfo(field) {
 }
 exports.jmWoTransactionFieldOptions = fieldOptions;
 // Optional debug (comment out in production)
-console.log('[JmWoTransaction.fields] Field count:', exports.jmWoTransactionFields.length, 'Sample:', exports.jmWoTransactionFields.slice(0, 12));
+// console.log(
+//   '[JmWoTransaction.fields] Field count:',
+//   jmWoTransactionFields.length,
+//   'Sample:',
+//   jmWoTransactionFields.slice(0, 12),
+// );

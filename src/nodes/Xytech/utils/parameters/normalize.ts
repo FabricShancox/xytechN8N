@@ -6,6 +6,23 @@ import type { IDataObject } from 'n8n-workflow';
  * @param raw The raw input value.
  * @returns A formatted duration string (e.g., "60M", "2H") or undefined if invalid/empty.
  */
+// utils/parameters/normalize.ts
+
+/** Returns a trimmed string or undefined if empty/nullish. Optionally uppercases. */
+export function normalizeOptionalUpper(raw: unknown, uppercase = true): string | undefined {
+  if (raw === null || raw === undefined) return undefined;
+  const s = String(raw).trim();
+  if (s === '') return undefined;
+  return uppercase ? s.toUpperCase() : s;
+}
+
+/** Returns a trimmed, non-empty string (throws if empty). Optionally uppercases. */
+export function normalizeRequiredUpper(raw: unknown, fieldName = 'value', uppercase = true): string {
+  const s = normalizeOptionalUpper(raw, /*uppercase*/ false);
+  if (!s) throw new Error(`${fieldName} is required.`);
+  return uppercase ? s.toUpperCase() : s;
+}
+
 export function normalizeDurationString(raw: unknown): string | undefined {
   if (raw === null || raw === undefined) return undefined;
   const s = String(raw).trim();

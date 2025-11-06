@@ -59,11 +59,6 @@ exports.sysUserPatchDescription = [
             },
         },
     },
-    // --- Save Argument (generic actions like Actualize, Post, etc) ---
-    {
-        ...params_headers_1.saveArgumentParameter,
-        displayOptions: { show: { resource: ['sysContactFacade'], operation: ['patchSysUser'] } },
-    },
     // --- Custom Headers (paired near Save Argument) ---
     {
         ...params_headers_1.customHeadersParameter,

@@ -38,10 +38,16 @@ const createSysContactIndividual_description_1 = require("./operations/SysContac
 const getSysAddress_description_1 = require("./operations/SysContactFacade/getSysAddress.description");
 const getSysUser_description_1 = require("./operations/SysContactFacade/getSysUser.description");
 const getTcEmployee_description_1 = require("./operations/SysContactFacade/getTcEmployee.description");
+const patchTcEmployee_description_1 = require("./operations/SysContactFacade/patchTcEmployee.description");
 const getApVendor_description_1 = require("./operations/SysContactFacade/getApVendor.description");
+const patchApVendor_description_1 = require("./operations/SysContactFacade/patchApVendor.description");
 const getSysAddressList_description_1 = require("./operations/SysContactFacade/getSysAddressList.description");
 const patchSysUser_description_1 = require("./operations/SysContactFacade/patchSysUser.description");
 const patchSysAddress_description_1 = require("./operations/SysContactFacade/patchSysAddress.description");
+// --- SchRosterTimeOff IMPORTS ---
+const createSchRoster_description_1 = require("./operations/SchRosterTimeOff/createSchRoster.description");
+const deleteSchRoster_description_1 = require("./operations/SchRosterTimeOff/deleteSchRoster.description");
+const patchSchRoster_description_1 = require("./operations/SchRosterTimeOff/patchSchRoster.description");
 exports.properties = [
     // 1️⃣ Resource Selector
     {
@@ -51,9 +57,10 @@ exports.properties = [
         options: [
             { name: 'Jobs', value: 'jobs' },
             { name: 'Work Order', value: 'workOrder' },
+            { name: 'Work Order Transaction', value: 'jmWoTransaction' },
+            { name: 'Rosters', value: 'schRosterTimeOff' },
             { name: 'Scheduling Resource', value: 'schResource' },
             { name: 'Scheduling Group', value: 'schGroup' },
-            { name: 'Work Order Transaction', value: 'jmWoTransaction' },
             { name: 'Contact', value: 'sysContactFacade' },
         ],
         default: 'jobs',
@@ -134,6 +141,21 @@ exports.properties = [
         default: 'createJmWoTransaction',
         displayOptions: { show: { resource: ['jmWoTransaction'] } },
     },
+    // 5️⃣ Operations — Roster Time Offs (Create, Get, Update, List, Delete)
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        options: [
+            { name: 'Create', value: 'createSchRosterTimeOff' },
+            { name: 'Get', value: 'getSchRosterTimeOff' },
+            { name: 'Update', value: 'patchSchRosterTimeOff' },
+            { name: 'List', value: 'getSchRosterTimeOffList' },
+            { name: 'Delete', value: 'deleteSchRosterTimeOff' },
+        ],
+        default: 'createSchRosterTimeOff',
+        displayOptions: { show: { resource: ['schRosterTimeOff'] } },
+    },
     // Contact Facade 
     {
         displayName: 'Operation',
@@ -187,6 +209,12 @@ exports.properties = [
     ...patchJmWoTransaction_description_1.jmWoTransactionPatchDescription,
     ...getJmWoTransactionList_description_1.jmWoTransactionGetListDescription,
     ...deleteJmWoTransaction_description_1.jmWoTransactionDeleteDescription,
+    // Rosters
+    ...createSchRoster_description_1.schRosterTimeOffCreateDescription,
+    // ...schRosterTimeOffGetDescription,
+    ...patchSchRoster_description_1.schRosterTimeOffPatchDescription,
+    // ...schRosterTimeOffGetListDescription,
+    ...deleteSchRoster_description_1.schRosterTimeOffDeleteDescription,
     // Contact Facade
     ...createSysContactCompany_description_1.sysContactCreateCompanyDescription,
     ...createSysContactIndividual_description_1.sysContactCreateIndividualDescription,
@@ -197,6 +225,6 @@ exports.properties = [
     ...getSysAddressList_description_1.sysAddressGetListDescription,
     ...patchSysUser_description_1.sysUserPatchDescription,
     ...patchSysAddress_description_1.sysAddressPatchDescription,
-    // ...tcEmployeePatchDescription,
-    // ...apVendorPatchDescription,
+    ...patchTcEmployee_description_1.tcEmployeePatchDescription,
+    ...patchApVendor_description_1.apVendorPatchDescription,
 ];

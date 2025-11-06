@@ -7,12 +7,10 @@ const fieldExtraction_1 = require("../../utils/parameters/fieldExtraction");
 const parameters_1 = require("../../utils/parameters");
 const debugUrlBuilder_1 = require("../../utils/transport/debugUrlBuilder");
 const saveArgument_1 = require("../../utils/headers/saveArgument");
+const normalize_1 = require("../../utils/parameters/normalize");
 async function execPatchSysAddress(i) {
-    // 1) Required identifier
-    const listId = this.getNodeParameter('list_id', i);
-    if (!listId || !listId.trim()) {
-        throw new Error('List ID (list_id) is required.');
-    }
+    // 1) Required identifier (ALWAYS UPPERCASE)
+    const listId = (0, normalize_1.normalizeRequiredUpper)(this.getNodeParameter('list_id', i), 'list_id');
     // 2) Optional UI toggles/params
     const useCustom = this.getNodeParameter('addCustomFields', i, false);
     // 3) Headers + SaveArgument
@@ -41,7 +39,7 @@ async function execPatchSysAddress(i) {
     const customUpdates = useCustom ? fieldExtraction_1.extractFieldsToMap.call(this, i, 'customFields', 'name') : {};
     // 6) Build body (sys_phone_list array). Including the key can help some installs.
     const record = {
-        list_id: listId,
+        list_id: listId, // uppercase id
         ...schemaUpdates,
         ...customUpdates,
     };
@@ -62,14 +60,14 @@ async function execPatchSysAddress(i) {
                     list_id: listId,
                     endpoint,
                     statusCode,
-                    // DEBUG (comment out later if desired)
-                    //   _debug_requestUrl: fullUrl,
-                    //   _debug_headers: headers,
-                    //   _debug_qs: qs,
-                    //   _debug_body: body,
-                    //   _debug_saveArgument: saveArgHeader ?? null,
-                    //   _debug_rawResponseHeaders: (res as any)?.headers ?? {},
-                    //   _debug_rawResponseBody: responseBody,
+                    // DEBUG (comment back in if needed)
+                    // _debug_requestUrl: fullUrl,
+                    // _debug_headers: headers,
+                    // _debug_qs: qs,
+                    // _debug_body: body,
+                    // _debug_saveArgument: saveArgHeader ?? null,
+                    // _debug_rawResponseHeaders: (res as any)?.headers ?? {},
+                    // _debug_rawResponseBody: responseBody,
                 },
             },
         ];
@@ -89,13 +87,13 @@ async function execPatchSysAddress(i) {
                     endpoint,
                     statusCode,
                     // DEBUG
-                    _debug_requestUrl: fullUrl,
-                    _debug_headers: headers,
-                    _debug_qs: qs,
-                    _debug_body: body,
-                    _debug_saveArgument: saveArgHeader ?? null,
-                    _debug_rawResponseHeaders: respHeaders,
-                    _debug_rawResponseBody: respBody,
+                    // _debug_requestUrl: fullUrl,
+                    // _debug_headers: headers,
+                    // _debug_qs: qs,
+                    // _debug_body: body,
+                    // _debug_saveArgument: saveArgHeader ?? null,
+                    // _debug_rawResponseHeaders: respHeaders,
+                    // _debug_rawResponseBody: respBody,
                 },
             },
         ];

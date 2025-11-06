@@ -75,12 +75,6 @@ export const sysUserPatchDescription: INodeProperties[] = [
     },
   },
 
-  // --- Save Argument (generic actions like Actualize, Post, etc) ---
-  {
-    ...saveArgumentParameter,
-    displayOptions: { show: { resource: ['sysContactFacade'], operation: ['patchSysUser'] } },
-  },
-
   // --- Custom Headers (paired near Save Argument) ---
   {
     ...customHeadersParameter,

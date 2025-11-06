@@ -34,6 +34,12 @@ const getJmWoTransaction_execute_1 = require("./operations/JmWoTransaction/getJm
 const getJmWoTransactionList_execute_1 = require("./operations/JmWoTransaction/getJmWoTransactionList.execute");
 const patchJmWoTransaction_execute_1 = require("./operations/JmWoTransaction/patchJmWoTransaction.execute");
 const deleteJmWoTransaction_execute_1 = require("./operations/JmWoTransaction/deleteJmWoTransaction.execute");
+// --- SchRosterTimeOff IMPORTS ---
+const createSchRoster_execute_1 = require("./operations/SchRosterTimeOff/createSchRoster.execute");
+// import { execGetSchRosterTimeOff } from './operations/SchRosterTimeOff/getSchRoster.execute';
+// import { execGetSchRosterTimeOffList } from './operations/SchRosterTimeOff/getSchRosterList.execute';
+const patchSchRoster_execute_1 = require("./operations/SchRosterTimeOff/patchSchRoster.execute");
+const deleteSchRoster_execute_1 = require("./operations/SchRosterTimeOff/deleteSchRoster.execute");
 // --- SysContactFacade IMPORTS ---
 const createSysContactCompany_execute_1 = require("./operations/SysContactFacade/createSysContactCompany.execute");
 const createSysContactIndividual_execute_1 = require("./operations/SysContactFacade/createSysContactIndividual.execute");
@@ -44,10 +50,20 @@ const getTcEmployee_execute_1 = require("./operations/SysContactFacade/getTcEmpl
 const getApVendor_execute_1 = require("./operations/SysContactFacade/getApVendor.execute");
 const patchSysUser_execute_1 = require("./operations/SysContactFacade/patchSysUser.execute");
 const patchSysAddress_execute_1 = require("./operations/SysContactFacade/patchSysAddress.execute");
+const patchApVendor_execute_1 = require("./operations/SysContactFacade/patchApVendor.execute");
+const patchTcEmployee_execute_1 = require("./operations/SysContactFacade/patchTcEmployee.execute");
 // Adapters for exec functions that push into the 'out' array instead of returning an array
 const wrapPushIntoOut = (fn) => {
     return async function (i, out) {
         await fn.call(this, i, out);
+    };
+};
+// Adapters for exec functions that return an array of items
+const wrapArrayReturning = (fn) => {
+    return async function (i, out) {
+        const res = await fn.call(this, i);
+        if (Array.isArray(res) && out)
+            out.push(...res);
     };
 };
 const handleDeleteJob = wrapPushIntoOut(deleteJob_execute_1.execDeleteJob);
@@ -57,6 +73,7 @@ const handleRestoreWorkOrder = wrapPushIntoOut(restoreWorkOrder_execute_1.execRe
 const handleDeleteSchResource = wrapPushIntoOut(deleteSchResource_execute_1.execDeleteSchResource);
 const handleDeleteSchGroup = wrapPushIntoOut(deleteSchGroup_execute_1.execDeleteSchGroup);
 const handleDeleteJmWoTransaction = wrapPushIntoOut(deleteJmWoTransaction_execute_1.execDeleteJmWoTransaction);
+const handleDeleteSchRosterTimeOff = wrapArrayReturning(deleteSchRoster_execute_1.execDeleteSchRosterTimeOff);
 class Xytech {
     constructor() {
         this.description = {
@@ -117,6 +134,13 @@ class Xytech {
                 patchJmWoTransaction: patchJmWoTransaction_execute_1.execPatchJmWoTransaction,
                 deleteJmWoTransaction: handleDeleteJmWoTransaction,
             },
+            schRosterTimeOff: {
+                createSchRosterTimeOff: createSchRoster_execute_1.execCreateSchRosterTimeOff,
+                // getSchRosterTimeOff: execGetSchRosterTimeOff,
+                // getSchRosterTimeOffList: execGetSchRosterTimeOffList,
+                patchSchRosterTimeOff: patchSchRoster_execute_1.execPatchSchRosterTimeOff,
+                deleteSchRosterTimeOff: handleDeleteSchRosterTimeOff,
+            },
             // SysContactFacade handlers
             sysContactFacade: {
                 createContactCompany: createSysContactCompany_execute_1.execCreateSysContactCompany,
@@ -128,6 +152,8 @@ class Xytech {
                 getApVendor: getApVendor_execute_1.execGetApVendor,
                 patchSysUser: patchSysUser_execute_1.execPatchSysUser,
                 patchSysAddress: patchSysAddress_execute_1.execPatchSysAddress,
+                patchTcEmployee: patchTcEmployee_execute_1.execPatchTcEmployee,
+                patchApVendor: patchApVendor_execute_1.execPatchApVendor,
             },
         };
         for (let i = 0; i < items.length; i++) {

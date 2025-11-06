@@ -6,13 +6,11 @@ import { extractFieldsToMap } from '../../utils/parameters/fieldExtraction';
 import { applyCustomParams } from '../../utils/parameters';
 import { getFullDebugUrl } from '../../utils/transport/debugUrlBuilder';
 import { resolveSaveArgumentHeader, applySaveArgumentHeaders } from '../../utils/headers/saveArgument';
+import { normalizeRequiredUpper } from '../../utils/parameters/normalize';
 
 export async function execPatchSysAddress(this: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
-  // 1) Required identifier
-  const listId = this.getNodeParameter('list_id', i) as string;
-  if (!listId || !listId.trim()) {
-    throw new Error('List ID (list_id) is required.');
-  }
+  // 1) Required identifier (ALWAYS UPPERCASE)
+  const listId = normalizeRequiredUpper(this.getNodeParameter('list_id', i), 'list_id');
 
   // 2) Optional UI toggles/params
   const useCustom = this.getNodeParameter('addCustomFields', i, false) as boolean;
@@ -21,7 +19,7 @@ export async function execPatchSysAddress(this: IExecuteFunctions, i: number): P
   const gp = (this.getNodeParameter('patchParameters', i, {}) as IDataObject) || {};
   const headers = buildHeaders(gp) as Record<string, string>;
   headers['Accept'] = headers['Accept'] || 'application/json';
-  headers['Content-Type'] = 'application/json-patch+json'; 
+  headers['Content-Type'] = 'application/json-patch+json';
   // Read the Save Argument fixedCollection and resolve to header
   let saveArgHeader: string | undefined;
   try {
@@ -45,7 +43,7 @@ export async function execPatchSysAddress(this: IExecuteFunctions, i: number): P
 
   // 6) Build body (sys_phone_list array). Including the key can help some installs.
   const record: IDataObject = {
-    list_id: listId,
+    list_id: listId, // uppercase id
     ...schemaUpdates,
     ...customUpdates,
   };
@@ -80,14 +78,14 @@ export async function execPatchSysAddress(this: IExecuteFunctions, i: number): P
           list_id: listId,
           endpoint,
           statusCode,
-          // DEBUG (comment out later if desired)
-        //   _debug_requestUrl: fullUrl,
-        //   _debug_headers: headers,
-        //   _debug_qs: qs,
-        //   _debug_body: body,
-        //   _debug_saveArgument: saveArgHeader ?? null,
-        //   _debug_rawResponseHeaders: (res as any)?.headers ?? {},
-        //   _debug_rawResponseBody: responseBody,
+          // DEBUG (comment back in if needed)
+          // _debug_requestUrl: fullUrl,
+          // _debug_headers: headers,
+          // _debug_qs: qs,
+          // _debug_body: body,
+          // _debug_saveArgument: saveArgHeader ?? null,
+          // _debug_rawResponseHeaders: (res as any)?.headers ?? {},
+          // _debug_rawResponseBody: responseBody,
         },
       },
     ];
@@ -107,13 +105,13 @@ export async function execPatchSysAddress(this: IExecuteFunctions, i: number): P
           endpoint,
           statusCode,
           // DEBUG
-          _debug_requestUrl: fullUrl,
-          _debug_headers: headers,
-          _debug_qs: qs,
-          _debug_body: body,
-          _debug_saveArgument: saveArgHeader ?? null,
-          _debug_rawResponseHeaders: respHeaders,
-          _debug_rawResponseBody: respBody,
+          // _debug_requestUrl: fullUrl,
+          // _debug_headers: headers,
+          // _debug_qs: qs,
+          // _debug_body: body,
+          // _debug_saveArgument: saveArgHeader ?? null,
+          // _debug_rawResponseHeaders: respHeaders,
+          // _debug_rawResponseBody: respBody,
         },
       },
     ];

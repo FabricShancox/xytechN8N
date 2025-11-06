@@ -52,7 +52,7 @@ async function execCreateSysContactCompany(i) {
         companyExtras = { ...companyExtras, ...manualExtras };
     }
     catch { }
-    const effectiveListId = listIdParam || '-1';
+    const effectiveListId = (listIdParam ? listIdParam.toUpperCase() : '-1');
     const record = {
         // object wrapper for list_id per your latest samples
         list_id: { list_id: effectiveListId },
@@ -96,7 +96,7 @@ async function execCreateSysContactCompany(i) {
         }
         catch { }
         const arCustomerMerged = { ...arCustExtrasNew, ...arCustExtrasOld };
-        const effectiveCustId = effectiveListId || '-1';
+        const effectiveCustId = (effectiveListId || '-1').toUpperCase();
         const arCustomerEntry = {
             cust_id: { cust_id: effectiveCustId },
             ...(termNoRaw !== undefined ? { term_no: coerceNumberIfNumeric(termNoRaw) } : {}),
@@ -111,21 +111,36 @@ async function execCreateSysContactCompany(i) {
     }
     // ---- ap_vendor (Vendor Profile) ----
     if (createVendor) {
-        // Required vendor fields from nested vendorProfile.*
+        // Prefer flat root-level fields (like customer), but accept legacy vendorProfile.* as fallback.
+        // Default to 1 if omitted.
         let vendorTermNoRaw;
         let apAccountNoRaw;
         try {
-            vendorTermNoRaw = this.getNodeParameter('vendorProfile.term_no', i);
+            vendorTermNoRaw = this.getNodeParameter('vendor_term_no', i, 1);
         }
         catch { }
         try {
-            apAccountNoRaw = this.getNodeParameter('vendorProfile.ap_account_no', i);
+            apAccountNoRaw = this.getNodeParameter('ap_account_no', i, 1);
         }
         catch { }
-        if (vendorTermNoRaw === undefined || apAccountNoRaw === undefined) {
-            throw new Error('Vendor profile enabled, but required fields "vendorProfile.term_no" and "vendorProfile.ap_account_no" were not provided.');
+        // Legacy fallback (if you still have old UIs calling vendorProfile.*)
+        if (vendorTermNoRaw === undefined || vendorTermNoRaw === null) {
+            try {
+                vendorTermNoRaw = this.getNodeParameter('vendorProfile.term_no', i, 1);
+            }
+            catch { }
         }
-        // Merge vendorAdditionalFields
+        if (apAccountNoRaw === undefined || apAccountNoRaw === null) {
+            try {
+                apAccountNoRaw = this.getNodeParameter('vendorProfile.ap_account_no', i, 1);
+            }
+            catch { }
+        }
+        const coerceNum = (v) => {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : 1;
+        };
+        // (Optional) Additional vendor extras, if you still expose them
         let vendorExtras = {};
         try {
             vendorExtras = fieldExtraction_1.extractFieldsToMap.call(this, i, 'vendorAdditionalFields', 'field');
@@ -136,11 +151,11 @@ async function execCreateSysContactCompany(i) {
             vendorExtras = { ...vendorExtras, ...manualVendor };
         }
         catch { }
-        // vend_id is a plain string "-1" per your sample; term_no & ap_account_no are object-wrapped
+        // vend_id uses the uppercased list_id (you already uppercased effectiveListId earlier)
         const apVendorEntry = {
-            vend_id: '-1',
-            term_no: { term_no: coerceNumberIfNumeric(vendorTermNoRaw) },
-            ap_account_no: { ap_account_no: coerceNumberIfNumeric(apAccountNoRaw) },
+            vend_id: effectiveListId,
+            term_no: { term_no: coerceNum(vendorTermNoRaw) },
+            ap_account_no: { ap_account_no: coerceNum(apAccountNoRaw) },
             ...vendorExtras,
         };
         record.ap_vendor = [apVendorEntry];

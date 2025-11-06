@@ -33,9 +33,9 @@ export function getSchResourceFieldInfo(field: string): any | undefined {
 export const schResourceFieldOptions = fieldOptions;
 
 // Debug (optional)
-console.log(
-  '[SchResource.fields] Field count:',
-  schResourceFields.length,
-  'First few:',
-  schResourceFields.slice(0, 10),
-);
+// console.log(
+//   '[SchResource.fields] Field count:',
+//   schResourceFields.length,
+//   'First few:',
+//   schResourceFields.slice(0, 10),
+// );

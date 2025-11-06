@@ -42,11 +42,17 @@ import { sysContactCreateIndividualDescription } from './operations/SysContactFa
 import { sysAddressGetDescription } from './operations/SysContactFacade/getSysAddress.description';
 import { sysUserGetDescription } from './operations/SysContactFacade/getSysUser.description';
 import { tcEmployeeGetDescription } from './operations/SysContactFacade/getTcEmployee.description';
+import { tcEmployeePatchDescription } from './operations/SysContactFacade/patchTcEmployee.description';
 import { apVendorGetDescription } from './operations/SysContactFacade/getApVendor.description';
+import { apVendorPatchDescription } from './operations/SysContactFacade/patchApVendor.description';
 import { sysAddressGetListDescription } from './operations/SysContactFacade/getSysAddressList.description';
 import { sysUserPatchDescription } from './operations/SysContactFacade/patchSysUser.description';
 import { sysAddressPatchDescription } from './operations/SysContactFacade/patchSysAddress.description';
 
+// --- SchRosterTimeOff IMPORTS ---
+import { schRosterTimeOffCreateDescription } from './operations/SchRosterTimeOff/createSchRoster.description';
+import { schRosterTimeOffDeleteDescription } from './operations/SchRosterTimeOff/deleteSchRoster.description';
+import { schRosterTimeOffPatchDescription } from './operations/SchRosterTimeOff/patchSchRoster.description';
 
 export const properties: INodeProperties[] = [
   // 1️⃣ Resource Selector
@@ -57,9 +63,10 @@ export const properties: INodeProperties[] = [
     options: [
       { name: 'Jobs', value: 'jobs' },
       { name: 'Work Order', value: 'workOrder' },
+      { name: 'Work Order Transaction', value: 'jmWoTransaction' },
+      { name: 'Rosters', value: 'schRosterTimeOff' },
       { name: 'Scheduling Resource', value: 'schResource' },
       { name: 'Scheduling Group', value: 'schGroup' },
-      { name: 'Work Order Transaction', value: 'jmWoTransaction' },
       { name: 'Contact', value: 'sysContactFacade' },
 
 
@@ -149,6 +156,22 @@ export const properties: INodeProperties[] = [
     displayOptions: { show: { resource: ['jmWoTransaction'] } },
   },
 
+    // 5️⃣ Operations — Roster Time Offs (Create, Get, Update, List, Delete)
+
+  {
+    displayName: 'Operation',
+    name: 'operation',
+    type: 'options',
+    options: [
+      { name: 'Create', value: 'createSchRosterTimeOff' },
+      { name: 'Get', value: 'getSchRosterTimeOff' },
+      { name: 'Update', value: 'patchSchRosterTimeOff' },
+      { name: 'List', value: 'getSchRosterTimeOffList' },
+      { name: 'Delete', value: 'deleteSchRosterTimeOff' },
+    ],
+    default: 'createSchRosterTimeOff',
+    displayOptions: { show: { resource: ['schRosterTimeOff'] } },
+  },
   // Contact Facade 
 
   {
@@ -167,9 +190,6 @@ export const properties: INodeProperties[] = [
       { name: 'Update User', value: 'patchSysUser' },
       { name: 'Update Employee', value: 'patchTcEmployee' },
       { name: 'Update Vendor', value: 'patchApVendor' },
-
-
-
     ],
     default: 'createContactIndividual',
     displayOptions: { show: { resource: ['sysContactFacade'] } },
@@ -213,6 +233,14 @@ export const properties: INodeProperties[] = [
   ...jmWoTransactionGetListDescription,
   ...jmWoTransactionDeleteDescription,
 
+  // Rosters
+
+  ...schRosterTimeOffCreateDescription,
+  // ...schRosterTimeOffGetDescription,
+  ...schRosterTimeOffPatchDescription,
+  // ...schRosterTimeOffGetListDescription,
+  ...schRosterTimeOffDeleteDescription,
+
   // Contact Facade
   ...sysContactCreateCompanyDescription,
   ...sysContactCreateIndividualDescription,
@@ -223,8 +251,8 @@ export const properties: INodeProperties[] = [
   ...sysAddressGetListDescription,
   ...sysUserPatchDescription,
   ...sysAddressPatchDescription,
-  // ...tcEmployeePatchDescription,
-  // ...apVendorPatchDescription,
+  ...tcEmployeePatchDescription,
+  ...apVendorPatchDescription,
 
 
 

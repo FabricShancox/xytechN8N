@@ -4,6 +4,10 @@
  * @param raw The raw input value.
  * @returns A formatted duration string (e.g., "60M", "2H") or undefined if invalid/empty.
  */
+/** Returns a trimmed string or undefined if empty/nullish. Optionally uppercases. */
+export declare function normalizeOptionalUpper(raw: unknown, uppercase?: boolean): string | undefined;
+/** Returns a trimmed, non-empty string (throws if empty). Optionally uppercases. */
+export declare function normalizeRequiredUpper(raw: unknown, fieldName?: string, uppercase?: boolean): string;
 export declare function normalizeDurationString(raw: unknown): string | undefined;
 /**
  * Coerces a raw input value (typically a string from the UI) into a number, boolean,
