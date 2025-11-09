@@ -113,6 +113,7 @@ export class Xytech implements INodeType {
     inputs: ['main'],
     outputs: ['main'],
     credentials: [{ name: 'xytechApi', required: true }],
+    usableAsTool: true,
     properties,
   };
 

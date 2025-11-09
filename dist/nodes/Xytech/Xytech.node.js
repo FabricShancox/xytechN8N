@@ -88,6 +88,7 @@ class Xytech {
             inputs: ['main'],
             outputs: ['main'],
             credentials: [{ name: 'xytechApi', required: true }],
+            usableAsTool: true,
             properties: descriptions_1.properties,
         };
     }

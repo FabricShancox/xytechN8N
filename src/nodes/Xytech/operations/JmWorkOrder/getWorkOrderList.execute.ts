@@ -83,6 +83,8 @@ export async function execGetWorkOrderList(this: IExecuteFunctions, i: number): 
     qs,
     undefined,
     headers,
+        { fullResponse: true },
+
   );
 
   const body = res as any;
@@ -96,11 +98,11 @@ export async function execGetWorkOrderList(this: IExecuteFunctions, i: number): 
         statusCode: undefined as unknown as number | undefined,
       },
       // DEBUG (comment/remove later)
-    //   _debug_requestUrl: fullUrl,
-    //   _debug_resultColumnsRaw: rc ?? null,
-    //   _debug_rcParamName: rcParamName,
-    //   _debug_qs: JSON.stringify(qs),
-    //   _debug_meta: debugMeta,
+      // _debug_requestUrl: fullUrl,
+      // _debug_resultColumnsRaw: rc ?? null,
+      // _debug_rcParamName: rcParamName,
+      // _debug_qs: JSON.stringify(qs),
+      // _debug_meta: debugMeta,
     },
   }));
 }

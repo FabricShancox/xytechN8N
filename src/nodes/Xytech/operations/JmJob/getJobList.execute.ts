@@ -83,6 +83,8 @@ export async function execGetJobList(this: IExecuteFunctions, i: number): Promis
     qs,
     undefined,
     headers,
+    { fullResponse: true },
+
   );
 
   const body = res as any;

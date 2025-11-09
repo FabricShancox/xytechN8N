@@ -57,7 +57,7 @@ import { schRosterTimeOffPatchDescription } from './operations/SchRosterTimeOff/
 export const properties: INodeProperties[] = [
   // 1️⃣ Resource Selector
   {
-    displayName: 'Resource',
+    displayName: 'Endpoint',
     name: 'resource',
     type: 'options',
     options: [
@@ -76,7 +76,7 @@ export const properties: INodeProperties[] = [
 
   // 2️⃣ Operations — Jobs (Create, Get, Update, List, Delete)
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -92,7 +92,7 @@ export const properties: INodeProperties[] = [
 
   // 3️⃣ Operations — Work Orders (Create, Get, Update, List, Delete, Restore)
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -109,7 +109,7 @@ export const properties: INodeProperties[] = [
 
   // 4️⃣ Operations — Scheduling Resources (Create, Get, Update, List, Delete)
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -125,7 +125,7 @@ export const properties: INodeProperties[] = [
 
   // 5️⃣ Operations — Scheduling Groups (Create, Get, Update, List, Delete)
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -142,7 +142,7 @@ export const properties: INodeProperties[] = [
   // 5️⃣ Operations — Work Order Transactions (Create, Get, Update, List, Delete)
 
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -159,7 +159,7 @@ export const properties: INodeProperties[] = [
     // 5️⃣ Operations — Roster Time Offs (Create, Get, Update, List, Delete)
 
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [
@@ -175,7 +175,7 @@ export const properties: INodeProperties[] = [
   // Contact Facade 
 
   {
-    displayName: 'Operation',
+    displayName: 'Method',
     name: 'operation',
     type: 'options',
     options: [

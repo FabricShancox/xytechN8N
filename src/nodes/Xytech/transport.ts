@@ -21,30 +21,25 @@ export function buildHeaders(params: IDataObject = {}): IDataObject {
 }
 
 function normalizeFullResponse(resp: any): { statusCode?: number; headers: IDataObject; body: any } {
-  // axios-style: { status, headers, data }
   if (resp && typeof resp === 'object' && 'status' in resp && 'data' in resp) {
+    // axios-style
     return {
       statusCode: typeof resp.status === 'number' ? resp.status : undefined,
-      headers: (resp.headers ?? {}) as IDataObject,
+      headers: (resp.headers ?? resp.responseHeaders ?? {}) as IDataObject,
       body: resp.data,
     };
   }
 
-  // request-style (n8n legacy): { statusCode, headers, body }
   if (resp && typeof resp === 'object' && 'statusCode' in resp && 'body' in resp) {
+    // request-style / n8n fullResponse
     return {
       statusCode: typeof resp.statusCode === 'number' ? resp.statusCode : undefined,
-      headers: (resp.headers ?? {}) as IDataObject,
+      headers: (resp.headers ?? resp.responseHeaders ?? {}) as IDataObject,
       body: resp.body,
     };
   }
 
-  // Fallback: unknown shape — treat the whole thing as body
-  return {
-    statusCode: undefined,
-    headers: {},
-    body: resp,
-  };
+  return { statusCode: undefined, headers: {}, body: resp };
 }
 
 export async function xytechRequest(
@@ -55,7 +50,7 @@ export async function xytechRequest(
   qs?: IDataObject,
   timeout = 60000,
   headers?: IDataObject,
-  opts?: { fullResponse?: boolean },
+  opts?: { fullResponse?: boolean; ignoreHttpStatusErrors?: boolean },
 ) {
   const creds = await this.getCredentials('xytechApi');
   const { baseUrl, username, password } = creds as { baseUrl: string; username: string; password: string };
@@ -67,30 +62,34 @@ export async function xytechRequest(
     ...((headers as Record<string, string>) ?? {}),
   };
 
+  // ✅ Always append validateQueryParameters=false for all GET List calls
+  // (you can adjust this logic if you only want it for certain endpoints)
+  const qsFinal: IDataObject = {
+    ...(qs || {}),
+    validateQueryParameters: false,
+  };
+
   // Only include a body if it's non-empty
   const hasBody = body && Object.keys(body).length > 0;
 
   const options: IHttpRequestOptions = {
     method,
     url,
-    qs,                        // n8n will encode it
+    qs: qsFinal, // ← ensures parameter is always passed
     headers: finalHeaders,
     timeout,
     auth: { username, password },
     json: true,
     ...(hasBody ? { body } : {}), // no body for GET
-    ...(opts?.fullResponse ? { returnFullResponse: true as any } : {}),
+    returnFullResponse: true as any,
+    ignoreHttpStatusErrors: !!opts?.ignoreHttpStatusErrors,
   };
 
-  const resp = await this.helpers.httpRequest(options);
-
-  if (opts?.fullResponse) {
-    // Normalize axios-style and request-style into a single shape
+  try {
+    const resp = await this.helpers.httpRequest(options);
     return normalizeFullResponse(resp);
+  } catch (err: any) {
+    const maybeResp = err?.response ?? err;
+    return normalizeFullResponse(maybeResp);
   }
-
-  // Default: parsed body only
-  // - axios: resp === data
-  // - request-style: resp === body
-  return resp;
 }

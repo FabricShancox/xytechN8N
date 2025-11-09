@@ -53,7 +53,7 @@ async function execGetWorkOrderList(i) {
     // Readable debug URL
     const fullUrl = await debugUrlBuilder_1.getFullDebugUrl.call(this, endpoint, qs);
     // Execute (transport returns parsed BODY)
-    const res = await transport_1.xytechRequest.call(this, 'GET', endpoint, undefined, qs, undefined, headers);
+    const res = await transport_1.xytechRequest.call(this, 'GET', endpoint, undefined, qs, undefined, headers, { fullResponse: true });
     const body = res;
     const arr = Array.isArray(body) ? body : [body];
     return arr.map((r) => ({
@@ -64,11 +64,11 @@ async function execGetWorkOrderList(i) {
                 statusCode: undefined,
             },
             // DEBUG (comment/remove later)
-            //   _debug_requestUrl: fullUrl,
-            //   _debug_resultColumnsRaw: rc ?? null,
-            //   _debug_rcParamName: rcParamName,
-            //   _debug_qs: JSON.stringify(qs),
-            //   _debug_meta: debugMeta,
+            // _debug_requestUrl: fullUrl,
+            // _debug_resultColumnsRaw: rc ?? null,
+            // _debug_rcParamName: rcParamName,
+            // _debug_qs: JSON.stringify(qs),
+            // _debug_meta: debugMeta,
         },
     }));
 }

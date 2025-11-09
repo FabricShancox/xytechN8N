@@ -53,7 +53,7 @@ async function execGetJobList(i) {
     // Debug URL (readable)
     const fullUrl = await debugUrlBuilder_1.getFullDebugUrl.call(this, endpoint, qs);
     // Execute (transport returns parsed BODY)
-    const res = await transport_1.xytechRequest.call(this, 'GET', endpoint, undefined, qs, undefined, headers);
+    const res = await transport_1.xytechRequest.call(this, 'GET', endpoint, undefined, qs, undefined, headers, { fullResponse: true });
     const body = res;
     const arr = Array.isArray(body) ? body : [body];
     return arr.map((r) => ({
