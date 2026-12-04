@@ -11,16 +11,17 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "rimraf dist && tsc -b && mkdir -p dist/nodes/Xytech && cp src/nodes/Xytech/*.svg dist/nodes/Xytech/ || true",
-    "dev": "n8n-node-dev build"
+    "dev": "n8n-node-dev build",
+    "prepublishOnly": "npm run build"
   },
   "n8n": {
     "nodes": [
-      "dist/nodes/Xytech/Xytech.node.js",
-      "dist/nodes/Xytechv2/XytechOpenApi.node.js"
+      "dist/nodes/Xytech/Xytech.node.js"
     ],
     "credentials": [
       "dist/credentials/XytechApi.credentials.js"
-    ]
+    ],
+    "n8nNodesApiVersion": 1
   },
   "dependencies": {},
   "devDependencies": {
@@ -30,5 +31,16 @@
     "n8n-node-dev": "^1.4.0",
     "rimraf": "^5.0.0",
     "typescript": "^5.0.0"
-  }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FabricShancox/xytechN8N.git"
+  },
+  "homepage": "https://github.com/FabricShancox/xytechN8N"
 }
