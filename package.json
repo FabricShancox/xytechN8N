@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-xytech",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Minimal n8n community node for Xytech",
   "license": "MIT",
   "keywords": [
