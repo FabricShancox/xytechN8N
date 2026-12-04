@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-xytech",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Minimal n8n community node for Xytech",
   "license": "MIT",
   "keywords": [
@@ -33,7 +33,18 @@
     "typescript": "^5.0.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "api-specs/AllSwaggerJson/ApVendor_v2.json",
+    "api-specs/AllSwaggerJson/JmJob_v2.json",
+    "api-specs/AllSwaggerJson/JmWorkOrder_v2.json",
+    "api-specs/AllSwaggerJson/JmWoTransaction_v2.json",
+    "api-specs/AllSwaggerJson/SchGroup_v2.json",
+    "api-specs/AllSwaggerJson/SchResource_v2.json",
+    "api-specs/AllSwaggerJson/SchRosterTimeOff_v2.json",
+    "api-specs/AllSwaggerJson/SysAddress_v2.json",
+    "api-specs/AllSwaggerJson/SysContactFacade_v2.json",
+    "api-specs/AllSwaggerJson/SysUser_v2.json",
+    "api-specs/AllSwaggerJson/TcEmployee_v2.json"
   ],
   "peerDependencies": {
     "n8n-workflow": "*"
