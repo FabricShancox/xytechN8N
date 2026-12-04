@@ -1,1497 +1,1492 @@
 {
-    "openapi": "3.0.0",
-    "info": {
-        "version": "2",
-        "title": "MediaPulseRestAPI"
-    },
-    "servers": [
-        {
-            "url": "https://xytech.example.com/api/v2/database/DATABASE"
-        }
-    ],
-    "paths": {
-        "/SchRosterTimeOff": {
-            "post": {
-                "summary": "Create Roster Time Off record.",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/jm_wo_transaction"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
-                }
+  "openapi": "3.0.0",
+  "info": {
+    "version": "2",
+    "title": "MediaPulseRestAPI"
+  },
+  "paths": {
+    "/SchRosterTimeOff": {
+      "post": {
+        "summary": "Create Roster Time Off record.",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/jm_wo_transaction"
+              }
             }
+          }
         },
-        "/SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction}": {
-            "get": {
-                "summary": "Lists Roster Time Off records.",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "parameters": [
-                    {
-                        "name": "keyName_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "keyValue_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key value to identify the item.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "resultColumns",
-                        "in": "query",
-                        "description": "Identifies the columns you want returned, shrinking the size of the payload.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "alternateKeyHandling",
-                        "in": "query",
-                        "description": "Set to \u0022ignore\u0022 to exclude additional details of fields that contain alternate keys, shrinking the size of the payload.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "nullValueHandling",
-                        "in": "query",
-                        "description": "Set to \u0022ignore\u0022 to exclude return fields that are null, shrinking the size of the payload.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "List of SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction} records.",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/jm_wo_transaction"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "summary": "Update Roster Time Off record using fields with defined operations.",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/patchSchema"
-                            }
-                        }
-                    }
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
                 },
-                "parameters": [
-                    {
-                        "name": "keyName_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "keyValue_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key value to identify the item.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "204": {
-                        "description": "No Content",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
-                }
+                "description": "The unique id of the response."
+              }
             },
-            "delete": {
-                "summary": "Delete Roster Time Off record (if applicable).",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "parameters": [
-                    {
-                        "name": "keyName_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "keyValue_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key value to identify the item.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "204": {
-                        "description": "No Content",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
+              }
             }
-        },
-        "/SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction}/": {
-            "patch": {
-                "summary": "Update Roster Time Off record.",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json-patch\u002Bjson": {
-                            "schema": {
-                                "$ref": "#/components/schemas/jm_wo_transaction"
-                            }
-                        }
-                    }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
                 },
-                "parameters": [
-                    {
-                        "name": "keyName_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "keyValue_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key value to identify the item.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "204": {
-                        "description": "No Content",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
-                }
+                "description": "The unique id of the response."
+              }
             },
-            "put": {
-                "summary": "Upsert Roster Time Off record.",
-                "tags": [
-                    "Roster Time Off"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json-patch\u002Bjson": {
-                            "schema": {
-                                "$ref": "#/components/schemas/jm_wo_transaction"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "keyName_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "keyValue_jm_wo_transaction",
-                        "in": "path",
-                        "description": "The key value to identify the item.",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "204": {
-                        "description": "No Content",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "headers": {
-                            "CorrelationId": {
-                                "schema": {
-                                    "type": "string"
-                                },
-                                "description": "The unique id of the response."
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
+              }
             }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
         }
+      }
     },
-    "components": {
-        "securitySchemes": {
-            "BasicAuth": {
-                "type": "http",
-                "scheme": "basic"
-            },
-            "BearerAuth": {
-                "type": "http",
-                "scheme": "bearer",
-                "bearerFormat": "Jwt"
+    "/SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction}": {
+      "get": {
+        "summary": "Lists Roster Time Off records.",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "parameters": [
+          {
+            "name": "keyName_jm_wo_transaction",
+            "in": "path",
+            "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
+          },
+          {
+            "name": "keyValue_jm_wo_transaction",
+            "in": "path",
+            "description": "The key value to identify the item.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resultColumns",
+            "in": "query",
+            "description": "Identifies the columns you want returned, shrinking the size of the payload.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alternateKeyHandling",
+            "in": "query",
+            "description": "Set to \"ignore\" to exclude additional details of fields that contain alternate keys, shrinking the size of the payload.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nullValueHandling",
+            "in": "query",
+            "description": "Set to \"ignore\" to exclude return fields that are null, shrinking the size of the payload.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction} records.",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/jm_wo_transaction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update Roster Time Off record using fields with defined operations.",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/patchSchema"
+              }
+            }
+          }
         },
-        "schemas": {
-            "jm_wo_transaction": {
-                "type": "object",
-                "properties": {
-                    "jm_wo_transaction": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "trx_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "trx_no": {
-                                            "type": "integer"
-                                        },
-                                        "custom_1": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Id\u0027\u003Cbr\u003E"
-                                },
-                                "note_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Note\u0027\u003Cbr\u003E"
-                                },
-                                "trx_type_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Transaction Type\u0027\u003Cbr\u003Enamed_values:\u003Cbr\u003E*   3: \u0027Other Time Off\u0027\u003Cbr\u003E*   4: \u0027Scheduled Day Off\u0027\u003Cbr\u003E*   5: \u0027Roster\u0027\u003Cbr\u003E"
-                                },
-                                "resource_code": {
-                                    "type": "object",
-                                    "properties": {
-                                        "resource_code": {
-                                            "type": "string"
-                                        },
-                                        "resource_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Resource\u0027\u003Cbr\u003E"
-                                },
-                                "trx_begin_dt": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Begin\u0027\u003Cbr\u003E"
-                                },
-                                "trx_end_dt": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027End\u0027\u003Cbr\u003E"
-                                },
-                                "row_display": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Row Display\u0027\u003Cbr\u003E"
-                                },
-                                "time_off_type_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "time_off_type_no": {
-                                            "type": "integer"
-                                        },
-                                        "time_off_type_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Off Type\u0027\u003Cbr\u003E"
-                                },
-                                "sch_code_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "sch_code_no": {
-                                            "type": "integer"
-                                        },
-                                        "sch_code_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Day Code\u0027\u003Cbr\u003E"
-                                },
-                                "dsp_seq": {
-                                    "type": "integer",
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Dsp Seq\u0027\u003Cbr\u003E"
-                                },
-                                "date_added": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Date Added\u0027\u003Cbr\u003E"
-                                },
-                                "user_added": {
-                                    "type": "object",
-                                    "properties": {
-                                        "list_id": {
-                                            "type": "string"
-                                        },
-                                        "user_id": {
-                                            "type": "string"
-                                        },
-                                        "long_user_id": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "full_name": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key2": {
-                                            "type": "string"
-                                        },
-                                        "user_added": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027User Added\u0027\u003Cbr\u003E"
-                                },
-                                "date_changed": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Date Changed\u0027\u003Cbr\u003E"
-                                },
-                                "user_changed": {
-                                    "type": "object",
-                                    "properties": {
-                                        "list_id": {
-                                            "type": "string"
-                                        },
-                                        "user_id": {
-                                            "type": "string"
-                                        },
-                                        "long_user_id": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "full_name": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key2": {
-                                            "type": "string"
-                                        },
-                                        "user_changed": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027User Changed\u0027\u003Cbr\u003E"
-                                },
-                                "note_no_text": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Note\u0027\u003Cbr\u003E"
-                                },
-                                "group_code": {
-                                    "type": "object",
-                                    "properties": {
-                                        "group_code": {
-                                            "type": "string"
-                                        },
-                                        "group_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Group\u0027\u003Cbr\u003E"
-                                },
-                                "group_desc": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Group Description\u0027\u003Cbr\u003E"
-                                },
-                                "resource_desc": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Resource Description\u0027\u003Cbr\u003E"
-                                },
-                                "cost_unit": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Cost Unit\u0027\u003Cbr\u003E"
-                                },
-                                "billing_cost_1": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Billing Cost 1\u0027\u003Cbr\u003E"
-                                },
-                                "billing_cost_2": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Billing Cost 2\u0027\u003Cbr\u003E"
-                                },
-                                "actual_unit": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Actual Unit\u0027\u003Cbr\u003E"
-                                },
-                                "phase_code": {
-                                    "type": "object",
-                                    "properties": {
-                                        "phase_code": {
-                                            "type": "string"
-                                        },
-                                        "phase_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Phase\u0027\u003Cbr\u003E"
-                                },
-                                "flag_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "flag_no": {
-                                            "type": "integer"
-                                        },
-                                        "flag_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Flag\u0027\u003Cbr\u003E"
-                                },
-                                "break_1_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 1 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "break_1_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 1 End\u0027\u003Cbr\u003E"
-                                },
-                                "break_2_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 2 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "break_2_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 2 End\u0027\u003Cbr\u003E"
-                                },
-                                "meal_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal End\u0027\u003Cbr\u003E"
-                                },
-                                "meal_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal Begin\u0027\u003Cbr\u003E"
-                                },
-                                "resource_location_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "resource_location_no": {
-                                            "type": "integer"
-                                        },
-                                        "resource_location_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Resource Location\u0027\u003Cbr\u003E"
-                                },
-                                "payback_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Payback Date\u0027\u003Cbr\u003E"
-                                },
-                                "payback_alert": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Payback Alert\u0027\u003Cbr\u003E"
-                                },
-                                "custom_field_data_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027\u0027\u003Cbr\u003E"
-                                },
-                                "custom_field_data_no2": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027\u0027\u003Cbr\u003E"
-                                },
-                                "doc_template_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Doc Template No\u0027\u003Cbr\u003E"
-                                },
-                                "custom_1": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Custom 1\u0027\u003Cbr\u003E"
-                                },
-                                "custom_2": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Custom 2\u0027\u003Cbr\u003E"
-                                },
-                                "resource_quantity": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Resource Quantity\u0027\u003Cbr\u003E"
-                                },
-                                "external_key": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027External Key\u0027\u003Cbr\u003E"
-                                },
-                                "sched_unit": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Sched Unit\u0027\u003Cbr\u003E"
-                                },
-                                "sched_qty": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Sched Qty\u0027\u003Cbr\u003E"
-                                },
-                                "time_off_status": {
-                                    "type": "object",
-                                    "properties": {
-                                        "status_code": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "time_off_status": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Status\u0027\u003Cbr\u003E"
-                                },
-                                "request_note_text": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Request Note\u0027\u003Cbr\u003E"
-                                },
-                                "exchange_status": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Calendar Invitation Response\u0027\u003Cbr\u003Enamed_values:\u003Cbr\u003E*   : \u0027Not Sent\u0027\u003Cbr\u003E*   S: \u0027Sent\u0027\u003Cbr\u003E*   A: \u0027Accepted\u0027\u003Cbr\u003E*   D: \u0027Declined\u0027\u003Cbr\u003E*   T: \u0027Tentative\u0027\u003Cbr\u003E*   R: \u0027Rejected\u0027\u003Cbr\u003E"
-                                },
-                                "exchange_id": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Calendar Invitation Meeting ID\u0027\u003Cbr\u003E"
-                                },
-                                "exchange_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Calendar Invitation Change Date\u0027\u003Cbr\u003E"
-                                },
-                                "exchange_results": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Calendar Invitation Results\u0027\u003Cbr\u003E"
-                                },
-                                "custom_cb1": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Custom CB 1\u0027\u003Cbr\u003E"
-                                },
-                                "custom_cb2": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Custom CB 2\u0027\u003Cbr\u003E"
-                                },
-                                "custom_cb3": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Custom CB 3\u0027\u003Cbr\u003E"
-                                },
-                                "tc_include_mealbreak": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Include Meal and Break\u0027\u003Cbr\u003E"
-                                },
-                                "day_of_year": {
-                                    "type": "integer",
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Day Of Year\u0027\u003Cbr\u003E"
-                                },
-                                "payroll_rule_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "payroll_rule_no": {
-                                            "type": "integer"
-                                        },
-                                        "rule_description": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Payroll Rule\u0027\u003Cbr\u003E"
-                                },
-                                "dota_exempt": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Dota Exempt\u0027\u003Cbr\u003Etooltip: \u0027When checked the Day Off Turnaround Penalty will not create any Payroll Transactions for the Activity.\u0027\u003Cbr\u003E"
-                                },
-                                "meal_2_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 2 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "meal_2_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 2 End\u0027\u003Cbr\u003E"
-                                },
-                                "meal_2_missed": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 2 Missed\u0027\u003Cbr\u003E"
-                                },
-                                "trx_table1_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "trx_table1_no": {
-                                            "type": "integer"
-                                        },
-                                        "trx_table1_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Trx Table1\u0027\u003Cbr\u003E"
-                                },
-                                "email_address": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Email Address\u0027\u003Cbr\u003E"
-                                },
-                                "bar_upper_left_argb": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Upper Left\u0027\u003Cbr\u003E"
-                                },
-                                "bar_lower_left_argb": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Lower Left\u0027\u003Cbr\u003E"
-                                },
-                                "bar_upper_right_argb": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Upper Right\u0027\u003Cbr\u003E"
-                                },
-                                "meal_3_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 3 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "meal_3_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 3 End\u0027\u003Cbr\u003E"
-                                },
-                                "meal_3_missed": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Meal 3 Missed\u0027\u003Cbr\u003E"
-                                },
-                                "break_3_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 3 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "break_3_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 3 End\u0027\u003Cbr\u003E"
-                                },
-                                "break_3_missed": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 3 Missed\u0027\u003Cbr\u003E"
-                                },
-                                "break_4_begin": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 4 Begin\u0027\u003Cbr\u003E"
-                                },
-                                "break_4_end": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 4 End\u0027\u003Cbr\u003E"
-                                },
-                                "break_4_missed": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Break 4 Missed\u0027\u003Cbr\u003E"
-                                },
-                                "last_start_change": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Last Start Changed Date\u0027\u003Cbr\u003E"
-                                },
-                                "actualized": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Actualized\u0027\u003Cbr\u003E"
-                                },
-                                "bar_lower_left_text": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Lower Left Text\u0027\u003Cbr\u003E"
-                                },
-                                "bar_upper_left_text": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Upper Left Text\u0027\u003Cbr\u003E"
-                                },
-                                "bar_upper_right_text": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Bar Upper Right Text\u0027\u003Cbr\u003E"
-                                },
-                                "division_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "division_no": {
-                                            "type": "integer"
-                                        },
-                                        "division_desc": {
-                                            "type": "string"
-                                        },
-                                        "division_code": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Division No\u0027\u003Cbr\u003E"
-                                },
-                                "cr_offtime_template_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "template_no": {
-                                            "type": "integer"
-                                        },
-                                        "template_desc": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "cr_offtime_template_no": {
-                                            "type": "integer"
-                                        }
-                                    },
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Off Time Change Request Template\u0027\u003Cbr\u003E"
-                                },
-                                "cr_offtime_template_desc": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Off Time Change Request Template Description\u0027\u003Cbr\u003E"
-                                },
-                                "time_off_status_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Time Off Status Date\u0027\u003Cbr\u003E"
-                                },
-                                "time_off_conflict_checking": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Conflict Checking\u0027\u003Cbr\u003Enamed_values:\u003Cbr\u003E*   Y: \u0027Don\u0027\u0027t Check Conflicts\u0027\u003Cbr\u003E*   N: \u0027Check Conflicts\u0027\u003Cbr\u003E*   P: \u0027Prevent Conflicts\u0027\u003Cbr\u003E"
-                                },
-                                "tc_activity_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "activity_no": {
-                                            "type": "integer"
-                                        },
-                                        "activity_desc": {
-                                            "type": "string"
-                                        },
-                                        "activity_code": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "tc_activity_no": {
-                                            "type": "integer"
-                                        }
-                                    },
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Activity\u0027\u003Cbr\u003E"
-                                },
-                                "original_start_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Original Start Date/Time\u0027\u003Cbr\u003E"
-                                },
-                                "original_end_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Original End Date/Time\u0027\u003Cbr\u003E"
-                                },
-                                "last_end_changed": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Last End Changed Date\u0027\u003Cbr\u003E"
-                                },
-                                "abroad": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Abroad\u0027\u003Cbr\u003E"
-                                },
-                                "work_from_home": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Work From Home\u0027\u003Cbr\u003E"
-                                },
-                                "planned_paid_unit": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Planned Paid Unit\u0027\u003Cbr\u003E"
-                                },
-                                "actual_paid_unit": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Actual Paid Unit\u0027\u003Cbr\u003E"
-                                },
-                                "part_time_perc": {
-                                    "type": "number",
-                                    "description": "data_type: Decimal\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027\u0027\u003Cbr\u003E"
-                                },
-                                "sch_rule_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027\u0027\u003Cbr\u003E"
-                                },
-                                "emp_contract_no": {
-                                    "type": "object",
-                                    "properties": {
-                                        "emp_contract_no": {
-                                            "type": "integer"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Employee Contract ID\u0027\u003Cbr\u003E"
-                                },
-                                "emp_contract_desc": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Employee Contract Desc\u0027\u003Cbr\u003E"
-                                },
-                                "date_change_request": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Change Requested Date\u0027\u003Cbr\u003E"
-                                },
-                                "date_approve_decline": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Approve/Decline Date\u0027\u003Cbr\u003E"
-                                },
-                                "user_approve_decline": {
-                                    "type": "object",
-                                    "properties": {
-                                        "list_id": {
-                                            "type": "string"
-                                        },
-                                        "other_cust_id": {
-                                            "type": "string"
-                                        },
-                                        "cust_reference": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "user_approve_decline": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Approve/Decline User\u0027\u003Cbr\u003E"
-                                },
-                                "utility_created_date": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Utility Created Date\u0027\u003Cbr\u003E"
-                                },
-                                "jm_actual_header": {
-                                    "$ref": "#/components/schemas/jm_actual_header"
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            "jm_actual_header": {
-                "type": "object",
-                "properties": {
-                    "jm_actual_header": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "actual_hdr_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027ID\u0027\u003Cbr\u003E"
-                                },
-                                "wo_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027W/O No\u0027\u003Cbr\u003E"
-                                },
-                                "wo_seq": {
-                                    "type": "integer",
-                                    "description": "data_type: Int16\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027W/O Seq\u0027\u003Cbr\u003E"
-                                },
-                                "trx_no": {
-                                    "type": "integer",
-                                    "description": "data_type: Int32\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Trx No\u0027\u003Cbr\u003E"
-                                },
-                                "actual_status": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Posted\u0027\u003Cbr\u003E"
-                                },
-                                "user_changed": {
-                                    "type": "object",
-                                    "properties": {
-                                        "list_id": {
-                                            "type": "string"
-                                        },
-                                        "user_id": {
-                                            "type": "string"
-                                        },
-                                        "long_user_id": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "full_name": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key2": {
-                                            "type": "string"
-                                        },
-                                        "user_changed": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027User Changed\u0027\u003Cbr\u003E"
-                                },
-                                "date_changed": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: False\u003Cbr\u003Eprompt: \u0027Date Changed\u0027\u003Cbr\u003E"
-                                },
-                                "user_added": {
-                                    "type": "object",
-                                    "properties": {
-                                        "list_id": {
-                                            "type": "string"
-                                        },
-                                        "user_id": {
-                                            "type": "string"
-                                        },
-                                        "long_user_id": {
-                                            "type": "string"
-                                        },
-                                        "external_key": {
-                                            "type": "string"
-                                        },
-                                        "full_name": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key": {
-                                            "type": "string"
-                                        },
-                                        "ext_auth_key2": {
-                                            "type": "string"
-                                        },
-                                        "user_added": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027User Added\u0027\u003Cbr\u003E"
-                                },
-                                "date_added": {
-                                    "type": "string",
-                                    "description": "data_type: DateTime\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027Date Added\u0027\u003Cbr\u003E"
-                                },
-                                "wo_no_seq": {
-                                    "type": "string",
-                                    "description": "data_type: String\u003Cbr\u003Enullable: True\u003Cbr\u003Eprompt: \u0027W/O No Seq\u0027\u003Cbr\u003E"
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            "patchSchema": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "op": {
-                            "type": "string",
-                            "description": "Available \u0027op\u0027 parameters: \u003Cbr\u003E\u0027replace\u0027: update the field to the specified value in the \u0027value\u0027 field.\u003Cbr\u003E\u0027remove\u0027: set the field to null.\n"
-                        },
-                        "path": {
-                            "type": "string",
-                            "description": "The name of the field that will be updated (field name or path to the field).\n"
-                        },
-                        "value": {
-                            "type": "string",
-                            "description": "Set the field to the specified value.\n"
-                        }
-                    }
-                }
-            },
-            "Error": {
-                "required": [
-                    "error"
-                ],
-                "properties": {
-                    "error": {
-                        "type": "string"
-                    }
-                }
+        "parameters": [
+          {
+            "name": "keyName_jm_wo_transaction",
+            "in": "path",
+            "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
+          },
+          {
+            "name": "keyValue_jm_wo_transaction",
+            "in": "path",
+            "description": "The key value to identify the item.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
         }
+      },
+      "delete": {
+        "summary": "Delete Roster Time Off record (if applicable).",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "parameters": [
+          {
+            "name": "keyName_jm_wo_transaction",
+            "in": "path",
+            "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyValue_jm_wo_transaction",
+            "in": "path",
+            "description": "The key value to identify the item.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     },
-    "security": [
-        {
-            "BasicAuth": [],
-            "BearerAuth": []
+    "/SchRosterTimeOff/{keyName_jm_wo_transaction}={keyValue_jm_wo_transaction}/": {
+      "patch": {
+        "summary": "Update Roster Time Off record.",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/jm_wo_transaction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "keyName_jm_wo_transaction",
+            "in": "path",
+            "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyValue_jm_wo_transaction",
+            "in": "path",
+            "description": "The key value to identify the item.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
         }
-    ]
+      },
+      "put": {
+        "summary": "Upsert Roster Time Off record.",
+        "tags": [
+          "Roster Time Off"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/jm_wo_transaction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "keyName_jm_wo_transaction",
+            "in": "path",
+            "description": "The key name to identify the item. The main key for this path is - trx_no. Other keys include - custom_1, external_key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyValue_jm_wo_transaction",
+            "in": "path",
+            "description": "The key value to identify the item.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "headers": {
+              "CorrelationId": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The unique id of the response."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Jwt"
+      }
+    },
+    "schemas": {
+      "jm_wo_transaction": {
+        "type": "object",
+        "properties": {
+          "jm_wo_transaction": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trx_no": {
+                  "type": "object",
+                  "properties": {
+                    "trx_no": {
+                      "type": "integer"
+                    },
+                    "custom_1": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int32<br>nullable: False<br>prompt: 'Id'<br>"
+                },
+                "note_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Note'<br>"
+                },
+                "trx_type_no": {
+                  "type": "integer",
+                  "description": "data_type: Int16<br>nullable: False<br>prompt: 'Transaction Type'<br>named_values:<br>*   3: 'Other Time Off'<br>*   4: 'Scheduled Day Off'<br>*   5: 'Roster'<br>"
+                },
+                "resource_code": {
+                  "type": "object",
+                  "properties": {
+                    "resource_code": {
+                      "type": "string"
+                    },
+                    "resource_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: False<br>prompt: 'Resource'<br>"
+                },
+                "trx_begin_dt": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: False<br>prompt: 'Begin'<br>"
+                },
+                "trx_end_dt": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: False<br>prompt: 'End'<br>"
+                },
+                "row_display": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Row Display'<br>"
+                },
+                "time_off_type_no": {
+                  "type": "object",
+                  "properties": {
+                    "time_off_type_no": {
+                      "type": "integer"
+                    },
+                    "time_off_type_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: False<br>prompt: 'Off Type'<br>"
+                },
+                "sch_code_no": {
+                  "type": "object",
+                  "properties": {
+                    "sch_code_no": {
+                      "type": "integer"
+                    },
+                    "sch_code_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Day Code'<br>"
+                },
+                "dsp_seq": {
+                  "type": "integer",
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Dsp Seq'<br>"
+                },
+                "date_added": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: False<br>prompt: 'Date Added'<br>"
+                },
+                "user_added": {
+                  "type": "object",
+                  "properties": {
+                    "list_id": {
+                      "type": "string"
+                    },
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "long_user_id": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "full_name": {
+                      "type": "string"
+                    },
+                    "ext_auth_key": {
+                      "type": "string"
+                    },
+                    "ext_auth_key2": {
+                      "type": "string"
+                    },
+                    "user_added": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: False<br>prompt: 'User Added'<br>"
+                },
+                "date_changed": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: False<br>prompt: 'Date Changed'<br>"
+                },
+                "user_changed": {
+                  "type": "object",
+                  "properties": {
+                    "list_id": {
+                      "type": "string"
+                    },
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "long_user_id": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "full_name": {
+                      "type": "string"
+                    },
+                    "ext_auth_key": {
+                      "type": "string"
+                    },
+                    "ext_auth_key2": {
+                      "type": "string"
+                    },
+                    "user_changed": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: False<br>prompt: 'User Changed'<br>"
+                },
+                "note_no_text": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Note'<br>"
+                },
+                "group_code": {
+                  "type": "object",
+                  "properties": {
+                    "group_code": {
+                      "type": "string"
+                    },
+                    "group_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Group'<br>"
+                },
+                "group_desc": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Group Description'<br>"
+                },
+                "resource_desc": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Resource Description'<br>"
+                },
+                "cost_unit": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Cost Unit'<br>"
+                },
+                "billing_cost_1": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: False<br>prompt: 'Billing Cost 1'<br>"
+                },
+                "billing_cost_2": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: False<br>prompt: 'Billing Cost 2'<br>"
+                },
+                "actual_unit": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Actual Unit'<br>"
+                },
+                "phase_code": {
+                  "type": "object",
+                  "properties": {
+                    "phase_code": {
+                      "type": "string"
+                    },
+                    "phase_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Phase'<br>"
+                },
+                "flag_no": {
+                  "type": "object",
+                  "properties": {
+                    "flag_no": {
+                      "type": "integer"
+                    },
+                    "flag_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Flag'<br>"
+                },
+                "break_1_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 1 Begin'<br>"
+                },
+                "break_1_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 1 End'<br>"
+                },
+                "break_2_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 2 Begin'<br>"
+                },
+                "break_2_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 2 End'<br>"
+                },
+                "meal_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal End'<br>"
+                },
+                "meal_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal Begin'<br>"
+                },
+                "resource_location_no": {
+                  "type": "object",
+                  "properties": {
+                    "resource_location_no": {
+                      "type": "integer"
+                    },
+                    "resource_location_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Resource Location'<br>"
+                },
+                "payback_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Payback Date'<br>"
+                },
+                "payback_alert": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Payback Alert'<br>"
+                },
+                "custom_field_data_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: ''<br>"
+                },
+                "custom_field_data_no2": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: ''<br>"
+                },
+                "doc_template_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Doc Template No'<br>"
+                },
+                "custom_1": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Custom 1'<br>"
+                },
+                "custom_2": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Custom 2'<br>"
+                },
+                "resource_quantity": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Resource Quantity'<br>"
+                },
+                "external_key": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'External Key'<br>"
+                },
+                "sched_unit": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Sched Unit'<br>"
+                },
+                "sched_qty": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Sched Qty'<br>"
+                },
+                "time_off_status": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "time_off_status": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Status'<br>"
+                },
+                "request_note_text": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Request Note'<br>"
+                },
+                "exchange_status": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Calendar Invitation Response'<br>named_values:<br>*   : 'Not Sent'<br>*   S: 'Sent'<br>*   A: 'Accepted'<br>*   D: 'Declined'<br>*   T: 'Tentative'<br>*   R: 'Rejected'<br>"
+                },
+                "exchange_id": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Calendar Invitation Meeting ID'<br>"
+                },
+                "exchange_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Calendar Invitation Change Date'<br>"
+                },
+                "exchange_results": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Calendar Invitation Results'<br>"
+                },
+                "custom_cb1": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Custom CB 1'<br>"
+                },
+                "custom_cb2": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Custom CB 2'<br>"
+                },
+                "custom_cb3": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Custom CB 3'<br>"
+                },
+                "tc_include_mealbreak": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Include Meal and Break'<br>"
+                },
+                "day_of_year": {
+                  "type": "integer",
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Day Of Year'<br>"
+                },
+                "payroll_rule_no": {
+                  "type": "object",
+                  "properties": {
+                    "payroll_rule_no": {
+                      "type": "integer"
+                    },
+                    "rule_description": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Payroll Rule'<br>"
+                },
+                "dota_exempt": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Dota Exempt'<br>tooltip: 'When checked the Day Off Turnaround Penalty will not create any Payroll Transactions for the Activity.'<br>"
+                },
+                "meal_2_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal 2 Begin'<br>"
+                },
+                "meal_2_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal 2 End'<br>"
+                },
+                "meal_2_missed": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Meal 2 Missed'<br>"
+                },
+                "trx_table1_no": {
+                  "type": "object",
+                  "properties": {
+                    "trx_table1_no": {
+                      "type": "integer"
+                    },
+                    "trx_table1_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Trx Table1'<br>"
+                },
+                "email_address": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Email Address'<br>"
+                },
+                "bar_upper_left_argb": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Bar Upper Left'<br>"
+                },
+                "bar_lower_left_argb": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Bar Lower Left'<br>"
+                },
+                "bar_upper_right_argb": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Bar Upper Right'<br>"
+                },
+                "meal_3_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal 3 Begin'<br>"
+                },
+                "meal_3_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Meal 3 End'<br>"
+                },
+                "meal_3_missed": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Meal 3 Missed'<br>"
+                },
+                "break_3_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 3 Begin'<br>"
+                },
+                "break_3_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 3 End'<br>"
+                },
+                "break_3_missed": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Break 3 Missed'<br>"
+                },
+                "break_4_begin": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 4 Begin'<br>"
+                },
+                "break_4_end": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Break 4 End'<br>"
+                },
+                "break_4_missed": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Break 4 Missed'<br>"
+                },
+                "last_start_change": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Last Start Changed Date'<br>"
+                },
+                "actualized": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Actualized'<br>"
+                },
+                "bar_lower_left_text": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Bar Lower Left Text'<br>"
+                },
+                "bar_upper_left_text": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Bar Upper Left Text'<br>"
+                },
+                "bar_upper_right_text": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Bar Upper Right Text'<br>"
+                },
+                "division_no": {
+                  "type": "object",
+                  "properties": {
+                    "division_no": {
+                      "type": "integer"
+                    },
+                    "division_desc": {
+                      "type": "string"
+                    },
+                    "division_code": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Division No'<br>"
+                },
+                "cr_offtime_template_no": {
+                  "type": "object",
+                  "properties": {
+                    "template_no": {
+                      "type": "integer"
+                    },
+                    "template_desc": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "cr_offtime_template_no": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Off Time Change Request Template'<br>"
+                },
+                "cr_offtime_template_desc": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Off Time Change Request Template Description'<br>"
+                },
+                "time_off_status_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Time Off Status Date'<br>"
+                },
+                "time_off_conflict_checking": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Conflict Checking'<br>named_values:<br>*   Y: 'Don''t Check Conflicts'<br>*   N: 'Check Conflicts'<br>*   P: 'Prevent Conflicts'<br>"
+                },
+                "tc_activity_no": {
+                  "type": "object",
+                  "properties": {
+                    "activity_no": {
+                      "type": "integer"
+                    },
+                    "activity_desc": {
+                      "type": "string"
+                    },
+                    "activity_code": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "tc_activity_no": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'Activity'<br>"
+                },
+                "original_start_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Original Start Date/Time'<br>"
+                },
+                "original_end_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Original End Date/Time'<br>"
+                },
+                "last_end_changed": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Last End Changed Date'<br>"
+                },
+                "abroad": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Abroad'<br>"
+                },
+                "work_from_home": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Work From Home'<br>"
+                },
+                "planned_paid_unit": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Planned Paid Unit'<br>"
+                },
+                "actual_paid_unit": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: 'Actual Paid Unit'<br>"
+                },
+                "part_time_perc": {
+                  "type": "number",
+                  "description": "data_type: Decimal<br>nullable: True<br>prompt: ''<br>"
+                },
+                "sch_rule_no": {
+                  "type": "integer",
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: ''<br>"
+                },
+                "emp_contract_no": {
+                  "type": "object",
+                  "properties": {
+                    "emp_contract_no": {
+                      "type": "integer"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Employee Contract ID'<br>"
+                },
+                "emp_contract_desc": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Employee Contract Desc'<br>"
+                },
+                "date_change_request": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Change Requested Date'<br>"
+                },
+                "date_approve_decline": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Approve/Decline Date'<br>"
+                },
+                "user_approve_decline": {
+                  "type": "object",
+                  "properties": {
+                    "list_id": {
+                      "type": "string"
+                    },
+                    "other_cust_id": {
+                      "type": "string"
+                    },
+                    "cust_reference": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "user_approve_decline": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'Approve/Decline User'<br>"
+                },
+                "utility_created_date": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Utility Created Date'<br>"
+                },
+                "jm_actual_header": {
+                  "$ref": "#/components/schemas/jm_actual_header"
+                }
+              }
+            }
+          }
+        }
+      },
+      "jm_actual_header": {
+        "type": "object",
+        "properties": {
+          "jm_actual_header": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actual_hdr_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: False<br>prompt: 'ID'<br>"
+                },
+                "wo_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'W/O No'<br>"
+                },
+                "wo_seq": {
+                  "type": "integer",
+                  "description": "data_type: Int16<br>nullable: True<br>prompt: 'W/O Seq'<br>"
+                },
+                "trx_no": {
+                  "type": "integer",
+                  "description": "data_type: Int32<br>nullable: True<br>prompt: 'Trx No'<br>"
+                },
+                "actual_status": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: False<br>prompt: 'Posted'<br>"
+                },
+                "user_changed": {
+                  "type": "object",
+                  "properties": {
+                    "list_id": {
+                      "type": "string"
+                    },
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "long_user_id": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "full_name": {
+                      "type": "string"
+                    },
+                    "ext_auth_key": {
+                      "type": "string"
+                    },
+                    "ext_auth_key2": {
+                      "type": "string"
+                    },
+                    "user_changed": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: False<br>prompt: 'User Changed'<br>"
+                },
+                "date_changed": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: False<br>prompt: 'Date Changed'<br>"
+                },
+                "user_added": {
+                  "type": "object",
+                  "properties": {
+                    "list_id": {
+                      "type": "string"
+                    },
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "long_user_id": {
+                      "type": "string"
+                    },
+                    "external_key": {
+                      "type": "string"
+                    },
+                    "full_name": {
+                      "type": "string"
+                    },
+                    "ext_auth_key": {
+                      "type": "string"
+                    },
+                    "ext_auth_key2": {
+                      "type": "string"
+                    },
+                    "user_added": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'User Added'<br>"
+                },
+                "date_added": {
+                  "type": "string",
+                  "description": "data_type: DateTime<br>nullable: True<br>prompt: 'Date Added'<br>"
+                },
+                "wo_no_seq": {
+                  "type": "string",
+                  "description": "data_type: String<br>nullable: True<br>prompt: 'W/O No Seq'<br>"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patchSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "description": "Available 'op' parameters: <br>'replace': update the field to the specified value in the 'value' field.<br>'remove': set the field to null.\n"
+            },
+            "path": {
+              "type": "string",
+              "description": "The name of the field that will be updated (field name or path to the field).\n"
+            },
+            "value": {
+              "type": "string",
+              "description": "Set the field to the specified value.\n"
+            }
+          }
+        }
+      },
+      "Error": {
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": [],
+      "BearerAuth": []
+    }
+  ]
 }
