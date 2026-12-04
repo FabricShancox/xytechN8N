@@ -67,7 +67,14 @@ async function xytechRequest(method, path, body, qs, timeout = 60000, headers, o
         return normalizeFullResponse(resp);
     }
     catch (err) {
-        const maybeResp = err?.response ?? err;
-        return normalizeFullResponse(maybeResp);
+        if (err?.response)
+            return normalizeFullResponse(err.response);
+        // No HTTP response (timeout, DNS, connection refused). Never return the raw
+        // error object: its request config carries the credential username/password.
+        return {
+            statusCode: undefined,
+            headers: {},
+            body: { error: String(err?.message ?? 'Request failed'), code: err?.code },
+        };
     }
 }
